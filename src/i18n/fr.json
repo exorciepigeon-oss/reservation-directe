@@ -1,0 +1,11 @@
+{
+  "home": { "title": "Nos appartements", "subtitle": "Réservez en direct, sans commission." },
+  "apartment": { "book": "Faire une demande", "priceNight": "€/nuit", "amenities": "Équipements" },
+  "form": {
+    "name": "Nom", "email": "Email", "phone": "Téléphone",
+    "arrival": "Arrivée", "departure": "Départ",
+    "people": "Nombre de personnes", "message": "Message",
+    "submit": "Envoyer la demande"
+  },
+  "confirmation": { "title": "Demande envoyée", "body": "Vous recevrez une réponse par email rapidement." }
+}

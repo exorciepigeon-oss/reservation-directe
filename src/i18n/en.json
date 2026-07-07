@@ -1,0 +1,11 @@
+{
+  "home": { "title": "Our apartments", "subtitle": "Book direct, no commission." },
+  "apartment": { "book": "Send request", "priceNight": "€/night", "amenities": "Amenities" },
+  "form": {
+    "name": "Name", "email": "Email", "phone": "Phone",
+    "arrival": "Check-in", "departure": "Check-out",
+    "people": "Number of guests", "message": "Message",
+    "submit": "Send request"
+  },
+  "confirmation": { "title": "Request sent", "body": "You will receive an answer by email shortly." }
+}
