@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Appartement {
+  id            String         @id @default(cuid())
+  slug          String         @unique
+  nomFr         String
+  nomEn         String
+  descriptionFr String
+  descriptionEn String
+  equipementsFr String[]
+  equipementsEn String[]
+  photos        String[]
+  prixParNuit   Int
+  icalAirbnb    String?
+  icalBooking   String?
+  demandes      Demande[]
+  datesBloquees DateBloquee[]
+  creeLe        DateTime       @default(now())
+}
+
+enum StatutDemande {
+  EN_ATTENTE
+  REFUSEE
+  ACCEPTEE_ATTENTE_PAIEMENT
+  PAYEE_CONFIRMEE
+  EXPIREE
+}
+
+model Demande {
+  id                  String        @id @default(cuid())
+  appartement         Appartement   @relation(fields: [appartementId], references: [id])
+  appartementId       String
+  nomClient           String
+  emailClient         String
+  telephoneClient     String?
+  dateArrivee         DateTime
+  dateDepart          DateTime
+  nbPersonnes         Int
+  message             String?
+  montant             Int
+  statut              StatutDemande @default(EN_ATTENTE)
+  stripeSessionId     String?       @unique
+  dateExpirationLien  DateTime?
+  creeLe              DateTime      @default(now())
+  miseAJour           DateTime      @updatedAt
+
+  @@index([appartementId, dateArrivee])
+}
+
+enum SourceBlocage {
+  AIRBNB
+  BOOKING
+  DIRECT
+  MANUEL
+}
+
+model DateBloquee {
+  id            String        @id @default(cuid())
+  appartement   Appartement   @relation(fields: [appartementId], references: [id])
+  appartementId String
+  date          DateTime      @db.Date
+  source        SourceBlocage
+  demandeId     String?
+
+  @@unique([appartementId, date])
+  @@index([appartementId, date])
+}
