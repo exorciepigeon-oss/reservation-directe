@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { contientDateBloquee, nuitsEntre } from "@/lib/dates";
 import { z } from "zod";
+import { envoyerEmailAdminNouvelleDemande } from "@/lib/email";
 
 export const runtime = "nodejs";
 
@@ -59,6 +60,16 @@ export async function POST(req: NextRequest) {
     },
   });
 
-  console.log("[DEMANDE] created", demande.id);
+  try {
+    await envoyerEmailAdminNouvelleDemande({
+      id: demande.id,
+      nomClient: demande.nomClient,
+      emailClient: demande.emailClient,
+      dateArrivee: demande.dateArrivee,
+      dateDepart: demande.dateDepart,
+      montant: demande.montant,
+      nomAppart: appart.nomFr,
+    });
+  } catch (e) { console.error("email admin failed", e); }
   return NextResponse.json({ ok: true, id: demande.id });
 }
