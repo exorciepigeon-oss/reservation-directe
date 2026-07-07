@@ -1,18 +1,11 @@
 {
-  "home": { "title": "Our apartments", "subtitle": "Book direct, no commission." },
-  "editorial": { "line": "Two addresses, chosen with care." },
+  "home": { "title": "Welcome", "subtitle": "Two homes made for you to feel at home — no middlemen." },
+  "editorial": { "line": "Every stay begins with a conversation." },
   "pillars": {
-    "title": "Book direct",
-    "commission": { "title": "No commission", "body": "Save up to 20% by booking direct." },
-    "human": { "title": "Human contact", "body": "Every request personally reviewed." },
-    "flexibility": { "title": "Flexibility", "body": "We adapt every stay to your needs." }
-  },
-  "testimonials": {
-    "title": "Guests say",
-    "quote1": "A beautiful apartment, perfect welcome. We will return.",
-    "author1": "Marie & Julien, Paris",
-    "quote2": "Direct booking, no surprises, everything as pictured.",
-    "author2": "Thomas, Lyon"
+    "title": "Why book here",
+    "commission": { "title": "The right price", "body": "No third-party fees, you save up to 20 %." },
+    "human": { "title": "A real contact", "body": "Your messages come straight to us. We reply quickly, and personally." },
+    "flexibility": { "title": "On your terms", "body": "Late arrival, long stay, practical questions — let's talk." }
   },
   "footer": {
     "tagline": "Direct booking, no middlemen.",
@@ -27,17 +20,17 @@
     "guests": "guests", "bedrooms": "bedrooms", "rating": "Rating",
     "guestsDefault": "4 guests", "bedroomsDefault": "2 bedrooms", "ratingDefault": "★ 4.9",
     "hostTitle": "About the host", "hostName": "LO",
-    "hostBio": "Two apartments, one promise: a stay on human scale, no middlemen."
+    "hostBio": "Two apartments, one commitment: a stay on human scale, as if staying with a friend."
   },
   "form": {
     "name": "Name", "email": "Email", "phone": "Phone",
     "arrival": "Check-in", "departure": "Check-out",
     "people": "Number of guests", "message": "Message",
-    "submit": "Send request"
+    "submit": "Send"
   },
   "confirmation": {
-    "title": "Request sent",
-    "body": "You will receive an answer by email shortly.",
+    "title": "Thank you for reaching out",
+    "body": "We'll get back to you very soon — usually within a few hours.",
     "browse": "In the meantime, browse our other apartments",
     "browseCta": "View apartments"
   }

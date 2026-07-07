@@ -1,18 +1,11 @@
 {
-  "home": { "title": "Nos appartements", "subtitle": "Réservez en direct, sans commission." },
-  "editorial": { "line": "Deux adresses, choisies avec soin." },
+  "home": { "title": "Bienvenue", "subtitle": "Deux adresses pensées pour vous sentir chez vous, sans intermédiaire." },
+  "editorial": { "line": "Chaque séjour commence par une conversation." },
   "pillars": {
-    "title": "Réserver en direct",
-    "commission": { "title": "Sans commission", "body": "Vous économisez jusqu'à 20 % en réservant directement." },
-    "human": { "title": "Contact humain", "body": "Chaque demande est traitée personnellement." },
-    "flexibility": { "title": "Flexibilité", "body": "Nous adaptons chaque séjour à vos besoins." }
-  },
-  "testimonials": {
-    "title": "Ce que disent nos hôtes",
-    "quote1": "Un appartement magnifique, l'accueil parfait. Nous reviendrons.",
-    "author1": "Marie & Julien, Paris",
-    "quote2": "Réservation en direct, aucune surprise, tout était comme sur les photos.",
-    "author2": "Thomas, Lyon"
+    "title": "Pourquoi réserver ici",
+    "commission": { "title": "Le vrai prix", "body": "Sans commission d'intermédiaire, vous économisez jusqu'à 20 %." },
+    "human": { "title": "Un vrai contact", "body": "Vos messages arrivent directement chez nous. Nous répondons vite, et personnellement." },
+    "flexibility": { "title": "Sur mesure", "body": "Arrivée tardive, séjour long, questions pratiques — parlons-en." }
   },
   "footer": {
     "tagline": "Réservation directe, sans intermédiaire.",
@@ -27,17 +20,17 @@
     "guests": "voyageurs", "bedrooms": "chambres", "rating": "Note",
     "guestsDefault": "4 voyageurs", "bedroomsDefault": "2 chambres", "ratingDefault": "★ 4.9",
     "hostTitle": "À propos de l'hôte", "hostName": "LO",
-    "hostBio": "Deux appartements, une seule promesse : un séjour à taille humaine, sans intermédiaire."
+    "hostBio": "Deux appartements, un même engagement : vous offrir un séjour à taille humaine, comme si vous étiez chez un ami."
   },
   "form": {
     "name": "Nom", "email": "Email", "phone": "Téléphone",
     "arrival": "Arrivée", "departure": "Départ",
     "people": "Nombre de personnes", "message": "Message",
-    "submit": "Envoyer la demande"
+    "submit": "Envoyer"
   },
   "confirmation": {
-    "title": "Demande envoyée",
-    "body": "Vous recevrez une réponse par email rapidement.",
+    "title": "Merci pour votre message",
+    "body": "Nous revenons vers vous très rapidement, souvent dans les prochaines heures.",
     "browse": "En attendant, découvrez nos autres appartements",
     "browseCta": "Voir les appartements"
   }

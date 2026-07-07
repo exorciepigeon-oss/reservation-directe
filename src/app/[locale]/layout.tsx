@@ -61,8 +61,8 @@ export default async function LocaleLayout({
                 <p className="tracking-caps text-xs text-[var(--color-text-secondary)]">
                   {tF("legal")}
                 </p>
-                <p className="mt-3 text-[var(--color-text-secondary)]">{tF("mentions")}</p>
-                <p className="mt-1 text-[var(--color-text-secondary)]">{tF("cgv")}</p>
+                <p className="mt-3 text-[var(--color-text-secondary)] link-underline inline-block">{tF("mentions")}</p>
+                <p className="mt-1 text-[var(--color-text-secondary)] link-underline inline-block">{tF("cgv")}</p>
               </div>
             </div>
             <div className="border-t border-[var(--color-border)]">

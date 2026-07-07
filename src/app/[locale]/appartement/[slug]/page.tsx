@@ -24,17 +24,17 @@ export default async function AppartPage({
   return (
     <div>
       {photos.length > 0 ? (
-        <div className="aspect-[21/9] overflow-hidden placeholder-gradient mb-8 md:mb-10 -mt-2">
+        <div className="aspect-[21/9] overflow-hidden placeholder-gradient image-zoom mb-8 md:mb-10 -mt-2">
           <img src={photos[0]} alt={nom} className="w-full h-full object-cover" />
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-2 md:gap-3 mb-8 md:mb-10 -mt-2 aspect-[21/9]">
-          <div className="placeholder-gradient" />
+          <div className="placeholder-gradient image-zoom" />
           <div className="grid grid-rows-2 gap-2 md:gap-3">
-            <div className="placeholder-gradient" />
+            <div className="placeholder-gradient image-zoom" />
             <div className="grid grid-cols-2 gap-2 md:gap-3">
-              <div className="placeholder-gradient" />
-              <div className="placeholder-gradient" />
+              <div className="placeholder-gradient image-zoom" />
+              <div className="placeholder-gradient image-zoom" />
             </div>
           </div>
         </div>

@@ -1,21 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FAFAF7;
-  --foreground: #1A1A1A;
-  --color-text-secondary: #6B6B6B;
-  --color-border: #E5E3DD;
-  --color-accent: #111111;
-  --color-accent-hover: #2A2A2A;
+  --background: #F8F4EC;
+  --foreground: #1F1A15;
+  --color-text-secondary: #78655A;
+  --color-border: #E8DFD1;
+  --color-accent: #2A1F17;
+  --color-accent-hover: #3D2E22;
+  --color-warm-hover: #F1E9DA;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-text-secondary: #6B6B6B;
-  --color-border: #E5E3DD;
-  --color-accent: #111111;
-  --color-accent-hover: #2A2A2A;
+  --color-text-secondary: #78655A;
+  --color-border: #E8DFD1;
+  --color-accent: #2A1F17;
+  --color-accent-hover: #3D2E22;
+  --color-warm-hover: #F1E9DA;
   --font-sans: var(--font-inter);
   --font-serif: var(--font-fraunces);
 }
@@ -27,10 +29,43 @@ body {
 }
 
 .placeholder-gradient {
-  background: linear-gradient(135deg, #E8E4DB 0%, #D6D0C4 100%);
+  background: linear-gradient(135deg, #E8DFCE 0%, #D4C4AA 100%);
 }
 
 .tracking-caps {
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade {
+  animation: fade-in-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-delayed { animation-delay: 0.15s; }
+.animate-fade-delayed-2 { animation-delay: 0.3s; }
+.animate-fade-delayed-3 { animation-delay: 0.45s; }
+
+.card-hover {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+}
+
+.image-zoom { overflow: hidden; }
+.image-zoom > * { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.image-zoom:hover > * { transform: scale(1.04); }
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s ease;
+}
+.link-underline:hover { background-size: 100% 1px; }

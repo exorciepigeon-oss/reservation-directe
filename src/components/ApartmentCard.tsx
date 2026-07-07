@@ -15,13 +15,13 @@ export default function ApartmentCard({
   slug, nom, descriptionCourte, photo, prixParNuit, locale, labelBook, suffixPrix,
 }: Props) {
   return (
-    <Link href={`/${locale}/appartement/${slug}`} className="block group">
-      <div className="aspect-[3/2] overflow-hidden placeholder-gradient">
+    <Link href={`/${locale}/appartement/${slug}`} className="block group card-hover">
+      <div className="aspect-[3/2] overflow-hidden placeholder-gradient image-zoom">
         {photo && (
           <img
             src={photo}
             alt={nom}
-            className="w-full h-full object-cover transition duration-500 group-hover:scale-[1.03]"
+            className="w-full h-full object-cover"
           />
         )}
       </div>
