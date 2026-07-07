@@ -1,0 +1,64 @@
+import { NextRequest, NextResponse } from "next/server";
+import { db } from "@/lib/db";
+import { contientDateBloquee, nuitsEntre } from "@/lib/dates";
+import { z } from "zod";
+
+export const runtime = "nodejs";
+
+const schema = z.object({
+  appartementId: z.string(),
+  nomClient: z.string().min(1),
+  emailClient: z.string().email(),
+  telephoneClient: z.string().optional(),
+  dateArrivee: z.string(),
+  dateDepart: z.string(),
+  nbPersonnes: z.number().int().min(1).max(20),
+  message: z.string().optional(),
+});
+
+export async function POST(req: NextRequest) {
+  const body = await req.json();
+  const parsed = schema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: "invalid", details: parsed.error.issues }, { status: 400 });
+  }
+  const d = parsed.data;
+  const arrivee = new Date(d.dateArrivee);
+  const depart = new Date(d.dateDepart);
+  if (!(arrivee < depart)) {
+    return NextResponse.json({ error: "dates invalides" }, { status: 400 });
+  }
+  const appart = await db.appartement.findUnique({ where: { id: d.appartementId } });
+  if (!appart) return NextResponse.json({ error: "appart introuvable" }, { status: 404 });
+
+  const bloquees = await db.dateBloquee.findMany({
+    where: {
+      appartementId: appart.id,
+      date: { gte: arrivee, lt: depart },
+    },
+    select: { date: true },
+  });
+  if (contientDateBloquee(arrivee, depart, bloquees.map(b => b.date))) {
+    return NextResponse.json({ error: "dates non disponibles" }, { status: 409 });
+  }
+
+  const nuits = nuitsEntre(arrivee, depart);
+  const montant = nuits * appart.prixParNuit;
+
+  const demande = await db.demande.create({
+    data: {
+      appartementId: appart.id,
+      nomClient: d.nomClient,
+      emailClient: d.emailClient,
+      telephoneClient: d.telephoneClient,
+      dateArrivee: arrivee,
+      dateDepart: depart,
+      nbPersonnes: d.nbPersonnes,
+      message: d.message,
+      montant,
+    },
+  });
+
+  console.log("[DEMANDE] created", demande.id);
+  return NextResponse.json({ ok: true, id: demande.id });
+}
