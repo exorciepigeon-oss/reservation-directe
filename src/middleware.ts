@@ -7,4 +7,6 @@ export default createMiddleware({
   localePrefix: "always",
 });
 
-export const config = { matcher: ["/((?!api|_next|.*\\..*).*)"] };
+export const config = {
+  matcher: ["/((?!api|_next|admin|.*\\..*).*)"],
+};
