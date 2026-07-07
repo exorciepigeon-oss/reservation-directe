@@ -32,17 +32,23 @@ export async function POST(
     return NextResponse.json({ error: "dates prises entre-temps" }, { status: 409 });
   }
 
-  const expiresAt = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);
+  const expiresAt = new Date(Date.now() + 23 * 60 * 60 * 1000);
 
-  const session = await creerSessionCheckout({
-    demandeId: demande.id,
-    emailClient: demande.emailClient,
-    nomAppart: demande.appartement.nomFr,
-    montant: demande.montant,
-    arrivee: demande.dateArrivee.toISOString().slice(0, 10),
-    depart: demande.dateDepart.toISOString().slice(0, 10),
-    expiresAt,
-  });
+  let session;
+  try {
+    session = await creerSessionCheckout({
+      demandeId: demande.id,
+      emailClient: demande.emailClient,
+      nomAppart: demande.appartement.nomFr,
+      montant: demande.montant,
+      arrivee: demande.dateArrivee.toISOString().slice(0, 10),
+      depart: demande.dateDepart.toISOString().slice(0, 10),
+      expiresAt,
+    });
+  } catch (e: any) {
+    console.error("stripe session error", e?.message);
+    return NextResponse.json({ error: `stripe: ${e?.message ?? "erreur"}` }, { status: 500 });
+  }
 
   const jours = rangeToDays(demande.dateArrivee, demande.dateDepart);
   await db.$transaction([

@@ -12,6 +12,9 @@ export default async function Home({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "home" });
   const tA = await getTranslations({ locale, namespace: "apartment" });
+  const tE = await getTranslations({ locale, namespace: "editorial" });
+  const tP = await getTranslations({ locale, namespace: "pillars" });
+  const tT = await getTranslations({ locale, namespace: "testimonials" });
   const apparts = await db.appartement.findMany({ orderBy: { creeLe: "asc" } });
 
   return (
@@ -38,6 +41,44 @@ export default async function Home({
           />
         ))}
       </div>
+
+      <p className="mt-20 md:mt-24 text-center font-serif italic text-lg text-[var(--color-text-secondary)] max-w-xl mx-auto leading-relaxed">
+        {tE("line")}
+      </p>
+
+      <section className="mt-20 md:mt-24 pt-16 md:pt-20 border-t border-[var(--color-border)]">
+        <h2 className="font-serif text-2xl md:text-3xl text-center text-[var(--foreground)] mb-12 md:mb-16">
+          {tP("title")}
+        </h2>
+        <div className="grid md:grid-cols-3 gap-10 md:gap-14">
+          {(["commission", "human", "flexibility"] as const).map(key => (
+            <div key={key} className="text-center md:text-left">
+              <h3 className="font-serif text-lg text-[var(--foreground)]">{tP(`${key}.title`)}</h3>
+              <p className="mt-3 text-sm text-[var(--color-text-secondary)] leading-relaxed">
+                {tP(`${key}.body`)}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-20 md:mt-24 pt-16 md:pt-20 border-t border-[var(--color-border)]">
+        <h2 className="font-serif text-2xl md:text-3xl text-center text-[var(--foreground)] mb-12 md:mb-16">
+          {tT("title")}
+        </h2>
+        <div className="grid md:grid-cols-2 gap-10 md:gap-14">
+          {(["1", "2"] as const).map(n => (
+            <figure key={n} className="text-center md:text-left">
+              <blockquote className="font-serif italic text-lg text-[var(--foreground)] leading-relaxed">
+                &ldquo;{tT(`quote${n}`)}&rdquo;
+              </blockquote>
+              <figcaption className="mt-4 tracking-caps text-xs text-[var(--color-text-secondary)]">
+                {tT(`author${n}`)}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

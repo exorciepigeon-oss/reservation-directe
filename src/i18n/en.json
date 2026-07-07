@@ -1,11 +1,44 @@
 {
   "home": { "title": "Our apartments", "subtitle": "Book direct, no commission." },
-  "apartment": { "book": "Send request", "priceNight": "€/night", "amenities": "Amenities" },
+  "editorial": { "line": "Two addresses, chosen with care." },
+  "pillars": {
+    "title": "Book direct",
+    "commission": { "title": "No commission", "body": "Save up to 20% by booking direct." },
+    "human": { "title": "Human contact", "body": "Every request personally reviewed." },
+    "flexibility": { "title": "Flexibility", "body": "We adapt every stay to your needs." }
+  },
+  "testimonials": {
+    "title": "Guests say",
+    "quote1": "A beautiful apartment, perfect welcome. We will return.",
+    "author1": "Marie & Julien, Paris",
+    "quote2": "Direct booking, no surprises, everything as pictured.",
+    "author2": "Thomas, Lyon"
+  },
+  "footer": {
+    "tagline": "Direct booking, no middlemen.",
+    "contact": "Contact",
+    "legal": "Information",
+    "mentions": "Legal notice",
+    "cgv": "Terms",
+    "rights": "All rights reserved."
+  },
+  "apartment": {
+    "book": "Send request", "priceNight": "€/night", "amenities": "Amenities",
+    "guests": "guests", "bedrooms": "bedrooms", "rating": "Rating",
+    "guestsDefault": "4 guests", "bedroomsDefault": "2 bedrooms", "ratingDefault": "★ 4.9",
+    "hostTitle": "About the host", "hostName": "LO",
+    "hostBio": "Two apartments, one promise: a stay on human scale, no middlemen."
+  },
   "form": {
     "name": "Name", "email": "Email", "phone": "Phone",
     "arrival": "Check-in", "departure": "Check-out",
     "people": "Number of guests", "message": "Message",
     "submit": "Send request"
   },
-  "confirmation": { "title": "Request sent", "body": "You will receive an answer by email shortly." }
+  "confirmation": {
+    "title": "Request sent",
+    "body": "You will receive an answer by email shortly.",
+    "browse": "In the meantime, browse our other apartments",
+    "browseCta": "View apartments"
+  }
 }

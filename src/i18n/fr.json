@@ -1,11 +1,44 @@
 {
   "home": { "title": "Nos appartements", "subtitle": "Réservez en direct, sans commission." },
-  "apartment": { "book": "Faire une demande", "priceNight": "€/nuit", "amenities": "Équipements" },
+  "editorial": { "line": "Deux adresses, choisies avec soin." },
+  "pillars": {
+    "title": "Réserver en direct",
+    "commission": { "title": "Sans commission", "body": "Vous économisez jusqu'à 20 % en réservant directement." },
+    "human": { "title": "Contact humain", "body": "Chaque demande est traitée personnellement." },
+    "flexibility": { "title": "Flexibilité", "body": "Nous adaptons chaque séjour à vos besoins." }
+  },
+  "testimonials": {
+    "title": "Ce que disent nos hôtes",
+    "quote1": "Un appartement magnifique, l'accueil parfait. Nous reviendrons.",
+    "author1": "Marie & Julien, Paris",
+    "quote2": "Réservation en direct, aucune surprise, tout était comme sur les photos.",
+    "author2": "Thomas, Lyon"
+  },
+  "footer": {
+    "tagline": "Réservation directe, sans intermédiaire.",
+    "contact": "Contact",
+    "legal": "Informations",
+    "mentions": "Mentions légales",
+    "cgv": "CGV",
+    "rights": "Tous droits réservés."
+  },
+  "apartment": {
+    "book": "Faire une demande", "priceNight": "€/nuit", "amenities": "Équipements",
+    "guests": "voyageurs", "bedrooms": "chambres", "rating": "Note",
+    "guestsDefault": "4 voyageurs", "bedroomsDefault": "2 chambres", "ratingDefault": "★ 4.9",
+    "hostTitle": "À propos de l'hôte", "hostName": "LO",
+    "hostBio": "Deux appartements, une seule promesse : un séjour à taille humaine, sans intermédiaire."
+  },
   "form": {
     "name": "Nom", "email": "Email", "phone": "Téléphone",
     "arrival": "Arrivée", "departure": "Départ",
     "people": "Nombre de personnes", "message": "Message",
     "submit": "Envoyer la demande"
   },
-  "confirmation": { "title": "Demande envoyée", "body": "Vous recevrez une réponse par email rapidement." }
+  "confirmation": {
+    "title": "Demande envoyée",
+    "body": "Vous recevrez une réponse par email rapidement.",
+    "browse": "En attendant, découvrez nos autres appartements",
+    "browseCta": "Voir les appartements"
+  }
 }

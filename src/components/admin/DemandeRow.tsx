@@ -31,7 +31,12 @@ export default function DemandeRow({ demande }: Props) {
     setBusy(true);
     const r = await fetch(`/api/demandes/${demande.id}/${kind}`, { method: "POST" });
     setBusy(false);
-    if (!r.ok) { const j = await r.json(); alert(j.error ?? "erreur"); return; }
+    if (!r.ok) {
+      let msg = "erreur";
+      try { const j = await r.json(); msg = j.error ?? msg; } catch {}
+      alert(msg);
+      return;
+    }
     router.refresh();
   }
   return (
@@ -51,6 +56,23 @@ export default function DemandeRow({ demande }: Props) {
             <button disabled={busy} onClick={() => action("accepter")} className="px-3 py-1.5 bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white transition">Accepter</button>
             <button disabled={busy} onClick={() => action("refuser")} className="px-3 py-1.5 border border-[var(--color-border)] text-red-700 hover:border-red-700 transition">Refuser</button>
           </div>
+        )}
+        {demande.statut === "ACCEPTEE_ATTENTE_PAIEMENT" && (
+          <button
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true);
+              const r = await fetch(`/api/demandes/${demande.id}/lien-paiement`);
+              setBusy(false);
+              if (!r.ok) { alert("lien indisponible"); return; }
+              const j = await r.json();
+              if (j.url) window.open(j.url, "_blank");
+              else alert("aucune URL");
+            }}
+            className="text-xs tracking-caps px-3 py-1.5 border border-[var(--color-border)] hover:border-[var(--foreground)] transition"
+          >
+            Ouvrir lien paiement
+          </button>
         )}
       </td>
     </tr>

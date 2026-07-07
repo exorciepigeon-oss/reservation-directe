@@ -19,12 +19,44 @@ export default async function AppartPage({
   const desc = locale === "fr" ? appart.descriptionFr : appart.descriptionEn;
   const equip = locale === "fr" ? appart.equipementsFr : appart.equipementsEn;
 
+  const photos = appart.photos ?? [];
+
   return (
     <div>
-      <div className="aspect-[21/9] overflow-hidden placeholder-gradient mb-10 md:mb-14 -mt-2">
-        {appart.photos[0] && (
-          <img src={appart.photos[0]} alt={nom} className="w-full h-full object-cover" />
-        )}
+      {photos.length > 0 ? (
+        <div className="aspect-[21/9] overflow-hidden placeholder-gradient mb-8 md:mb-10 -mt-2">
+          <img src={photos[0]} alt={nom} className="w-full h-full object-cover" />
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 gap-2 md:gap-3 mb-8 md:mb-10 -mt-2 aspect-[21/9]">
+          <div className="placeholder-gradient" />
+          <div className="grid grid-rows-2 gap-2 md:gap-3">
+            <div className="placeholder-gradient" />
+            <div className="grid grid-cols-2 gap-2 md:gap-3">
+              <div className="placeholder-gradient" />
+              <div className="placeholder-gradient" />
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="flex flex-wrap gap-x-10 gap-y-3 pb-8 mb-10 md:mb-14 border-b border-[var(--color-border)]">
+        <div>
+          <p className="text-[var(--foreground)]">{(appart.prixParNuit / 100).toFixed(2)} €</p>
+          <p className="tracking-caps text-xs text-[var(--color-text-secondary)] mt-1">{tA("priceNight")}</p>
+        </div>
+        <div>
+          <p className="text-[var(--foreground)]">{tA("guestsDefault")}</p>
+          <p className="tracking-caps text-xs text-[var(--color-text-secondary)] mt-1">{tA("guests")}</p>
+        </div>
+        <div>
+          <p className="text-[var(--foreground)]">{tA("bedroomsDefault")}</p>
+          <p className="tracking-caps text-xs text-[var(--color-text-secondary)] mt-1">{tA("bedrooms")}</p>
+        </div>
+        <div>
+          <p className="text-[var(--foreground)]">{tA("ratingDefault")}</p>
+          <p className="tracking-caps text-xs text-[var(--color-text-secondary)] mt-1">{tA("rating")}</p>
+        </div>
       </div>
 
       <div className="grid md:grid-cols-3 gap-12 md:gap-16">
@@ -50,9 +82,18 @@ export default async function AppartPage({
             ))}
           </ul>
 
-          <p className="mt-8 text-lg text-[var(--foreground)]">
-            {(appart.prixParNuit / 100).toFixed(2)} <span className="text-[var(--color-text-secondary)]">{tA("priceNight")}</span>
-          </p>
+          <h2 className="font-serif text-2xl mt-12 mb-6 text-[var(--foreground)]">
+            {tA("hostTitle")}
+          </h2>
+          <div className="flex items-center gap-4">
+            <div className="w-20 h-20 rounded-full placeholder-gradient shrink-0" />
+            <div>
+              <p className="font-serif text-lg text-[var(--foreground)]">{tA("hostName")}</p>
+              <p className="mt-1 text-sm text-[var(--color-text-secondary)] leading-relaxed max-w-md">
+                {tA("hostBio")}
+              </p>
+            </div>
+          </div>
         </div>
 
         <div className="md:col-span-1">
