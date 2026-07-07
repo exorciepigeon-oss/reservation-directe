@@ -17,18 +17,18 @@ export default function AdminLogin() {
     router.push("/admin");
   }
   return (
-    <div className="max-w-sm mx-auto py-16">
-      <h1 className="text-xl font-bold mb-4">Admin</h1>
-      <form onSubmit={submit} className="space-y-3">
+    <div className="max-w-sm mx-auto py-24">
+      <h1 className="font-serif text-2xl tracking-tight mb-6 text-[var(--foreground)]">Admin</h1>
+      <form onSubmit={submit} className="space-y-4">
         <input
           type="password"
           value={pw}
           onChange={e => setPw(e.target.value)}
-          className="w-full border p-2 rounded"
+          className="w-full bg-transparent border-0 border-b border-[var(--color-border)] py-3 text-[var(--foreground)] focus:outline-none focus:border-[var(--foreground)] transition"
           placeholder="Mot de passe"
         />
-        {err && <div className="text-red-600 text-sm">{err}</div>}
-        <button className="w-full bg-blue-600 text-white p-2 rounded">Entrer</button>
+        {err && <div className="text-red-700 text-sm">{err}</div>}
+        <button className="w-full bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white py-3.5 tracking-caps text-xs transition">Entrer</button>
       </form>
     </div>
   );

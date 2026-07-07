@@ -20,30 +20,51 @@ export default async function AppartPage({
   const equip = locale === "fr" ? appart.equipementsFr : appart.equipementsEn;
 
   return (
-    <div className="grid md:grid-cols-2 gap-8">
-      <div>
-        <div className="aspect-video bg-neutral-200 mb-4 rounded overflow-hidden">
-          {appart.photos[0] && (
-            <img src={appart.photos[0]} alt={nom} className="w-full h-full object-cover" />
-          )}
-        </div>
-        <h1 className="text-2xl font-bold">{nom}</h1>
-        <p className="mt-2 text-neutral-700">{desc}</p>
-        <h2 className="font-semibold mt-6">{tA("amenities")}</h2>
-        <ul className="list-disc pl-5 mt-2">
-          {equip.map((e, i) => <li key={i}>{e}</li>)}
-        </ul>
-        <p className="mt-4 font-medium">
-          {(appart.prixParNuit / 100).toFixed(2)} {tA("priceNight")}
-        </p>
+    <div>
+      <div className="aspect-[21/9] overflow-hidden placeholder-gradient mb-10 md:mb-14 -mt-2">
+        {appart.photos[0] && (
+          <img src={appart.photos[0]} alt={nom} className="w-full h-full object-cover" />
+        )}
       </div>
-      <div>
-        <RequestForm
-          slug={slug}
-          appartementId={appart.id}
-          prixParNuit={appart.prixParNuit}
-          locale={locale}
-        />
+
+      <div className="grid md:grid-cols-3 gap-12 md:gap-16">
+        <div className="md:col-span-2">
+          <h1 className="font-serif text-4xl md:text-5xl tracking-tight text-[var(--foreground)]">
+            {nom}
+          </h1>
+          <p className="mt-6 text-[var(--color-text-secondary)] leading-relaxed text-lg">
+            {desc}
+          </p>
+
+          <h2 className="font-serif text-2xl mt-12 mb-4 text-[var(--foreground)]">
+            {tA("amenities")}
+          </h2>
+          <ul>
+            {equip.map((e, i) => (
+              <li
+                key={i}
+                className="py-3 border-b border-[var(--color-border)] text-[var(--foreground)] first:border-t"
+              >
+                {e}
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-8 text-lg text-[var(--foreground)]">
+            {(appart.prixParNuit / 100).toFixed(2)} <span className="text-[var(--color-text-secondary)]">{tA("priceNight")}</span>
+          </p>
+        </div>
+
+        <div className="md:col-span-1">
+          <div className="md:sticky md:top-8">
+            <RequestForm
+              slug={slug}
+              appartementId={appart.id}
+              prixParNuit={appart.prixParNuit}
+              locale={locale}
+            />
+          </div>
+        </div>
       </div>
     </div>
   );

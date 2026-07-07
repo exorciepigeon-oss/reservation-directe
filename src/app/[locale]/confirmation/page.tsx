@@ -8,9 +8,10 @@ export default async function Confirmation({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "confirmation" });
   return (
-    <div className="max-w-md mx-auto text-center py-16">
-      <h1 className="text-2xl font-bold">{t("title")}</h1>
-      <p className="mt-3 text-neutral-700">{t("body")}</p>
+    <div className="max-w-md mx-auto text-center py-24">
+      <h1 className="font-serif text-4xl tracking-tight text-[var(--foreground)]">{t("title")}</h1>
+      <div className="w-12 border-t border-[var(--color-border)] mx-auto my-6" />
+      <p className="text-[var(--color-text-secondary)] leading-relaxed">{t("body")}</p>
     </div>
   );
 }

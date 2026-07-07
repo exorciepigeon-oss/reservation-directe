@@ -22,22 +22,22 @@ export default async function AdminCalendrier() {
 
   return (
     <div>
-      <div className="flex justify-between mb-6">
-        <h1 className="text-2xl font-bold">Calendrier — 6 prochains mois</h1>
-        <a href="/admin" className="text-blue-600 underline">← Retour</a>
+      <div className="flex justify-between items-baseline mb-10">
+        <h1 className="font-serif text-3xl tracking-tight text-[var(--foreground)]">Calendrier — 6 prochains mois</h1>
+        <a href="/admin" className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--foreground)] hover:underline underline-offset-4 transition">← Retour</a>
       </div>
-      <div className="grid md:grid-cols-2 gap-8">
+      <div className="grid md:grid-cols-2 gap-10">
         {apparts.map(a => (
           <div key={a.id}>
-            <h2 className="font-semibold mb-2">{a.nomFr}</h2>
-            <ul className="text-sm space-y-1 max-h-96 overflow-y-auto border rounded p-2 bg-white">
+            <h2 className="font-serif text-xl mb-3 text-[var(--foreground)]">{a.nomFr}</h2>
+            <ul className="text-sm space-y-1 max-h-96 overflow-y-auto border border-[var(--color-border)] p-3">
               {a.datesBloquees.length === 0 && (
-                <li className="text-neutral-500">Aucune date bloquée.</li>
+                <li className="text-[var(--color-text-secondary)]">Aucune date bloquée.</li>
               )}
               {a.datesBloquees.map(b => (
-                <li key={b.id} className="flex justify-between">
+                <li key={b.id} className="flex justify-between py-1 text-[var(--foreground)]">
                   <span>{b.date.toISOString().slice(0, 10)}</span>
-                  <span className="text-xs text-neutral-500">{b.source}</span>
+                  <span className="text-xs text-[var(--color-text-secondary)]">{b.source}</span>
                 </li>
               ))}
             </ul>

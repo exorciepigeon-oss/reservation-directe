@@ -7,10 +7,9 @@ export default function LanguageSwitcher() {
   const swap = (target: "fr" | "en") =>
     pathname.replace(/^\/(fr|en)/, `/${target}`) || `/${target}`;
   return (
-    <nav className="flex gap-2 text-sm">
-      <Link href={swap("fr")}>FR</Link>
-      <span>/</span>
-      <Link href={swap("en")}>EN</Link>
+    <nav className="flex gap-3 text-xs tracking-caps text-[var(--color-text-secondary)]">
+      <Link href={swap("fr")} className="hover:text-[var(--foreground)] hover:underline underline-offset-4 transition">FR</Link>
+      <Link href={swap("en")} className="hover:text-[var(--foreground)] hover:underline underline-offset-4 transition">EN</Link>
     </nav>
   );
 }

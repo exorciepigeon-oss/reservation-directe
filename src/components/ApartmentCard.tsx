@@ -15,19 +15,29 @@ export default function ApartmentCard({
   slug, nom, descriptionCourte, photo, prixParNuit, locale, labelBook, suffixPrix,
 }: Props) {
   return (
-    <Link
-      href={`/${locale}/appartement/${slug}`}
-      className="block border rounded-lg overflow-hidden hover:shadow-lg transition"
-    >
-      <div className="aspect-video bg-neutral-200">
-        {photo && <img src={photo} alt={nom} className="w-full h-full object-cover" />}
+    <Link href={`/${locale}/appartement/${slug}`} className="block group">
+      <div className="aspect-[3/2] overflow-hidden placeholder-gradient">
+        {photo && (
+          <img
+            src={photo}
+            alt={nom}
+            className="w-full h-full object-cover transition duration-500 group-hover:scale-[1.03]"
+          />
+        )}
       </div>
-      <div className="p-4">
-        <h2 className="font-semibold text-lg">{nom}</h2>
-        <p className="text-sm text-neutral-600 mt-1 line-clamp-2">{descriptionCourte}</p>
-        <div className="mt-3 flex justify-between items-center">
-          <span className="font-medium">{(prixParNuit / 100).toFixed(2)} {suffixPrix}</span>
-          <span className="text-sm text-blue-600">{labelBook} →</span>
+      <div className="pt-5">
+        <h2 className="font-serif text-xl text-[var(--foreground)]">{nom}</h2>
+        <p className="text-sm text-[var(--color-text-secondary)] mt-2 line-clamp-2">
+          {descriptionCourte}
+        </p>
+        <div className="mt-4 flex justify-between items-center">
+          <span className="text-[var(--foreground)]">
+            {(prixParNuit / 100).toFixed(2)} {suffixPrix}
+          </span>
+          <span className="text-sm text-[var(--foreground)] inline-flex items-center gap-1">
+            {labelBook}
+            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </span>
         </div>
       </div>
     </Link>

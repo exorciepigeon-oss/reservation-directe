@@ -46,13 +46,25 @@ export default function AvailabilityCalendar({ slug, onSelect }: Props) {
   const inRange = (d: Date) => arrivee && depart && d >= arrivee && d < depart;
 
   return (
-    <div className="border rounded p-4">
-      <div className="flex justify-between mb-3">
-        <button type="button" onClick={() => setMonthOffset(m => Math.max(0, m - 1))}>←</button>
-        <div className="font-medium">{format(cursor, "MMMM yyyy")}</div>
-        <button type="button" onClick={() => setMonthOffset(m => m + 1)}>→</button>
+    <div className="border border-[var(--color-border)] p-5">
+      <div className="flex justify-between items-center mb-4">
+        <button
+          type="button"
+          onClick={() => setMonthOffset(m => Math.max(0, m - 1))}
+          className="text-[var(--color-text-secondary)] hover:text-[var(--foreground)] transition"
+        >
+          ←
+        </button>
+        <div className="font-serif text-lg text-[var(--foreground)]">{format(cursor, "MMMM yyyy")}</div>
+        <button
+          type="button"
+          onClick={() => setMonthOffset(m => m + 1)}
+          className="text-[var(--color-text-secondary)] hover:text-[var(--foreground)] transition"
+        >
+          →
+        </button>
       </div>
-      <div className="grid grid-cols-7 gap-1 text-xs text-center text-neutral-500 mb-1">
+      <div className="grid grid-cols-7 gap-1 text-xs tracking-caps text-center text-[var(--color-text-secondary)] mb-2">
         {["L","M","M","J","V","S","D"].map((d, i) => <div key={i}>{d}</div>)}
       </div>
       <div className="grid grid-cols-7 gap-1">
@@ -66,7 +78,7 @@ export default function AvailabilityCalendar({ slug, onSelect }: Props) {
               key={d.toISOString()}
               onClick={() => handleClick(d)}
               disabled={blocked}
-              className={`aspect-square text-sm rounded ${!isSameMonth(d, cursor) ? "text-neutral-300" : ""} ${blocked ? "bg-neutral-100 text-neutral-400 line-through cursor-not-allowed" : "hover:bg-blue-100"} ${selected ? "bg-blue-600 text-white" : ""} ${range ? "bg-blue-200" : ""}`}
+              className={`aspect-square md:h-11 text-sm transition ${!isSameMonth(d, cursor) ? "text-neutral-300" : "text-[var(--foreground)]"} ${blocked ? "text-[var(--color-text-secondary)] line-through cursor-not-allowed opacity-50" : "hover:bg-[#EFEDE7]"} ${selected ? "bg-[var(--color-accent)] text-white" : ""} ${range && !selected ? "bg-[#EFEDE7]" : ""}`}
             >
               {format(d, "d")}
             </button>
@@ -74,7 +86,7 @@ export default function AvailabilityCalendar({ slug, onSelect }: Props) {
         })}
       </div>
       {arrivee && depart && (
-        <div className="mt-3 text-sm">
+        <div className="mt-4 text-sm text-[var(--color-text-secondary)]">
           {format(arrivee, "yyyy-MM-dd")} → {format(depart, "yyyy-MM-dd")}
         </div>
       )}

@@ -16,9 +16,14 @@ export default async function Home({
 
   return (
     <div>
-      <h1 className="text-3xl font-bold">{t("title")}</h1>
-      <p className="text-neutral-600 mt-2 mb-8">{t("subtitle")}</p>
-      <div className="grid md:grid-cols-2 gap-6">
+      <section className="max-w-2xl mb-16">
+        <h1 className="font-serif text-5xl md:text-6xl tracking-tight text-[var(--foreground)]">
+          {t("title")}
+        </h1>
+        <p className="mt-5 text-lg text-[var(--color-text-secondary)]">{t("subtitle")}</p>
+        <div className="mt-10 w-16 border-t border-[var(--color-border)]" />
+      </section>
+      <div className="grid md:grid-cols-2 gap-10 md:gap-14">
         {apparts.map(a => (
           <ApartmentCard
             key={a.id}

@@ -14,19 +14,19 @@ export default async function AdminHome() {
   });
   return (
     <div>
-      <div className="flex justify-between mb-4">
-        <h1 className="text-2xl font-bold">Demandes</h1>
-        <a href="/admin/calendrier" className="text-blue-600 underline">Voir calendrier</a>
+      <div className="flex justify-between items-baseline mb-8">
+        <h1 className="font-serif text-3xl tracking-tight text-[var(--foreground)]">Demandes</h1>
+        <a href="/admin/calendrier" className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--foreground)] hover:underline underline-offset-4 transition">Voir calendrier</a>
       </div>
-      <table className="w-full border-collapse bg-white">
-        <thead className="bg-neutral-100 text-left text-sm">
-          <tr>
-            <th className="p-2">Appart</th>
-            <th className="p-2">Client</th>
-            <th className="p-2">Dates</th>
-            <th className="p-2">Montant</th>
-            <th className="p-2">Statut</th>
-            <th className="p-2">Actions</th>
+      <table className="w-full border-collapse">
+        <thead className="text-left text-xs tracking-caps text-[var(--color-text-secondary)]">
+          <tr className="border-b border-[var(--color-border)]">
+            <th className="p-3 font-normal">Appart</th>
+            <th className="p-3 font-normal">Client</th>
+            <th className="p-3 font-normal">Dates</th>
+            <th className="p-3 font-normal">Montant</th>
+            <th className="p-3 font-normal">Statut</th>
+            <th className="p-3 font-normal">Actions</th>
           </tr>
         </thead>
         <tbody>

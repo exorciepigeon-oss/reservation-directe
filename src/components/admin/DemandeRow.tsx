@@ -35,17 +35,21 @@ export default function DemandeRow({ demande }: Props) {
     router.refresh();
   }
   return (
-    <tr className="border-b">
-      <td className="p-2">{demande.appartementNom}</td>
-      <td className="p-2">{demande.nomClient}<br/><span className="text-xs text-neutral-500">{demande.emailClient}</span></td>
-      <td className="p-2 text-sm">{demande.dateArrivee}<br/>→ {demande.dateDepart}</td>
-      <td className="p-2">{(demande.montant/100).toFixed(2)} €</td>
-      <td className="p-2 text-sm">{statutLabel[demande.statut] ?? demande.statut}</td>
-      <td className="p-2">
+    <tr className="border-b border-[var(--color-border)]">
+      <td className="p-3 text-[var(--foreground)]">{demande.appartementNom}</td>
+      <td className="p-3 text-[var(--foreground)]">{demande.nomClient}<br/><span className="text-xs text-[var(--color-text-secondary)]">{demande.emailClient}</span></td>
+      <td className="p-3 text-sm text-[var(--foreground)]">{demande.dateArrivee}<br/>→ {demande.dateDepart}</td>
+      <td className="p-3 text-[var(--foreground)]">{(demande.montant/100).toFixed(2)} €</td>
+      <td className="p-3 text-sm">
+        <span className="tracking-caps text-xs px-2 py-1 bg-[#EFEDE7] text-[var(--foreground)]">
+          {statutLabel[demande.statut] ?? demande.statut}
+        </span>
+      </td>
+      <td className="p-3">
         {demande.statut === "EN_ATTENTE" && (
-          <div className="flex gap-2">
-            <button disabled={busy} onClick={() => action("accepter")} className="px-2 py-1 bg-green-600 text-white rounded text-sm">Accepter</button>
-            <button disabled={busy} onClick={() => action("refuser")} className="px-2 py-1 bg-red-600 text-white rounded text-sm">Refuser</button>
+          <div className="flex gap-3 text-xs tracking-caps">
+            <button disabled={busy} onClick={() => action("accepter")} className="px-3 py-1.5 bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white transition">Accepter</button>
+            <button disabled={busy} onClick={() => action("refuser")} className="px-3 py-1.5 border border-[var(--color-border)] text-red-700 hover:border-red-700 transition">Refuser</button>
           </div>
         )}
       </td>

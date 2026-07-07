@@ -46,24 +46,28 @@ export default function RequestForm({
   const nuits = dates ? Math.ceil((dates.d.getTime() - dates.a.getTime()) / 86400000) : 0;
   const total = nuits * prixParNuit;
 
+  const inputClass =
+    "w-full bg-transparent border-0 border-b border-[var(--color-border)] py-3 text-[var(--foreground)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:border-[var(--foreground)] transition";
+
   return (
     <div>
       <AvailabilityCalendar slug={slug} onSelect={(a, d) => setDates({ a, d })} />
-      <form onSubmit={submit} className="mt-4 space-y-3">
-        <input name="nomClient" placeholder={t("name")} required className="w-full border p-2 rounded" />
-        <input name="emailClient" type="email" placeholder={t("email")} required className="w-full border p-2 rounded" />
-        <input name="telephoneClient" placeholder={t("phone")} className="w-full border p-2 rounded" />
-        <input name="nbPersonnes" type="number" min={1} max={20} defaultValue={2} placeholder={t("people")} required className="w-full border p-2 rounded" />
-        <textarea name="message" placeholder={t("message")} className="w-full border p-2 rounded" rows={3} />
+      <form onSubmit={submit} className="mt-6 space-y-4">
+        <input name="nomClient" placeholder={t("name")} required className={inputClass} />
+        <input name="emailClient" type="email" placeholder={t("email")} required className={inputClass} />
+        <input name="telephoneClient" placeholder={t("phone")} className={inputClass} />
+        <input name="nbPersonnes" type="number" min={1} max={20} defaultValue={2} placeholder={t("people")} required className={inputClass} />
+        <textarea name="message" placeholder={t("message")} className={inputClass} rows={3} />
         {dates && (
-          <div className="text-sm bg-blue-50 p-2 rounded">
-            {nuits} × {(prixParNuit / 100).toFixed(2)} € = <strong>{(total / 100).toFixed(2)} €</strong>
+          <div className="text-sm text-[var(--color-text-secondary)] py-3 border-t border-[var(--color-border)]">
+            <span className="tracking-caps text-xs">{nuits} × {(prixParNuit / 100).toFixed(2)} €</span>
+            <span className="float-right text-[var(--foreground)]">{(total / 100).toFixed(2)} €</span>
           </div>
         )}
-        {error && <div className="text-red-600 text-sm">{error}</div>}
+        {error && <div className="text-red-700 text-sm">{error}</div>}
         <button
           disabled={loading}
-          className="w-full bg-blue-600 text-white p-2 rounded disabled:opacity-50"
+          className="w-full bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white py-3.5 tracking-caps text-xs transition disabled:opacity-50 hover:scale-[1.01]"
         >
           {loading ? "..." : t("submit")}
         </button>
