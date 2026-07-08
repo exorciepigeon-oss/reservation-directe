@@ -12,7 +12,6 @@ export default async function Home({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "home" });
   const tA = await getTranslations({ locale, namespace: "apartment" });
-  const tE = await getTranslations({ locale, namespace: "editorial" });
   const tP = await getTranslations({ locale, namespace: "pillars" });
   const tM = await getTranslations({ locale, namespace: "meta" });
   const tMan = await getTranslations({ locale, namespace: "manifesto" });
@@ -32,40 +31,11 @@ export default async function Home({
               {t("subtitle")}
             </p>
           </div>
-          <div className="md:col-span-4 md:self-start md:pt-4 animate-fade animate-fade-delayed-2">
-            <p className="font-serif text-lg text-[var(--foreground)]">
-              {locale === "fr" ? "Deux adresses" : "Two homes"}
-            </p>
-            <p className="mt-3 text-[var(--color-text-secondary)] leading-relaxed">
-              {t("locationLine")}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2 — EDITORIAL LINE */}
-      <div className="editorial-rule" />
-      <section className="py-24 md:py-32 grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-6">
-        <div className="md:col-span-4">
-          <p className="tracking-caps-wide text-[var(--color-text-secondary)]">
-            {tM("editorNote")}
-          </p>
-        </div>
-        <div className="md:col-span-8">
-          <p className="font-serif italic text-2xl md:text-3xl text-[var(--foreground)] leading-snug">
-            {tE("line")}
-          </p>
         </div>
       </section>
 
       {/* SECTION 3 — APARTMENTS INDEX */}
       <section>
-        <div className="flex items-baseline justify-between">
-          <p className="tracking-caps-wide text-[var(--color-text-secondary)]">
-            {tM("addressesLabel")}
-          </p>
-          <p className="section-number">N° 01 — N° 02</p>
-        </div>
         <div className="editorial-rule mt-4" />
         <div className="mt-16 md:mt-20 space-y-16 md:space-y-24">
           {apparts.map((a, i) => (
