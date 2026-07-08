@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 
-const FROM = "reservation@onboarding.resend.dev";
+const FROM = "Reflet des Sens <reservation@refletdessens.com>";
 
 function client() {
   return new Resend(process.env.RESEND_API_KEY);
