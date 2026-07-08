@@ -69,3 +69,49 @@ body {
   transition: background-size 0.4s ease;
 }
 .link-underline:hover { background-size: 100% 1px; }
+
+/* Editorial utilities */
+.display-1 {
+  font-family: var(--font-serif), serif;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+
+.display-2 {
+  font-family: var(--font-serif), serif;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.tracking-caps-wide {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.editorial-rule {
+  border-top: 1px solid var(--color-border);
+}
+
+.section-number {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.pull-quote {
+  font-family: var(--font-serif), serif;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.vertical-rule {
+  border-left: 1px solid var(--color-border);
+}

@@ -33,5 +33,16 @@
     "body": "We'll get back to you very soon — usually within a few hours.",
     "browse": "In the meantime, browse our other apartments",
     "browseCta": "View apartments"
+  },
+  "meta": {
+    "issue": "N° 01",
+    "year": "2026",
+    "addressesLabel": "Addresses",
+    "editorNote": "Editor's note",
+    "whyLabel": "Why here"
+  },
+  "manifesto": {
+    "quote": "A stay is not a transaction. It's a meeting.",
+    "attribution": "— The house"
   }
 }

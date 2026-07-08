@@ -18,7 +18,9 @@ export default function AdminLogin() {
   }
   return (
     <div className="max-w-sm mx-auto py-24">
+      <p className="tracking-caps-wide text-[var(--color-text-secondary)] mb-2">N° 00</p>
       <h1 className="font-serif text-2xl tracking-tight mb-6 text-[var(--foreground)]">Admin</h1>
+      <div className="editorial-rule mb-6" />
       <form onSubmit={submit} className="space-y-4">
         <input
           type="password"

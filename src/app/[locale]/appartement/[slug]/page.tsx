@@ -20,15 +20,27 @@ export default async function AppartPage({
   const equip = locale === "fr" ? appart.equipementsFr : appart.equipementsEn;
 
   const photos = appart.photos ?? [];
+  const allApparts = await db.appartement.findMany({ orderBy: { creeLe: "asc" }, select: { slug: true } });
+  const numero = Math.max(1, allApparts.findIndex(a => a.slug === slug) + 1);
 
   return (
     <div>
+      <div className="sticky top-[73px] md:top-[89px] z-40 bg-[var(--background)]/95 backdrop-blur -mx-6 md:-mx-10 px-6 md:px-10 py-4 flex items-center justify-between">
+        <span className="tracking-caps-wide text-[var(--color-text-secondary)]">
+          N° {String(numero).padStart(2, "0")} · {locale === "fr" ? "Appartement" : "Apartment"} {numero}
+        </span>
+        <span className="tracking-caps-wide text-[var(--foreground)]">
+          {(appart.prixParNuit / 100).toFixed(2)} {tA("priceNight")}
+        </span>
+      </div>
+      <div className="editorial-rule -mx-6 md:-mx-10" />
+
       {photos.length > 0 ? (
-        <div className="aspect-[21/9] overflow-hidden placeholder-gradient image-zoom mb-8 md:mb-10 -mt-2">
+        <div className="aspect-[4/5] md:aspect-[21/9] overflow-hidden placeholder-gradient image-zoom my-8 md:my-10 -mx-6 md:mx-0">
           <img src={photos[0]} alt={nom} className="w-full h-full object-cover" />
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-2 md:gap-3 mb-8 md:mb-10 -mt-2 aspect-[21/9]">
+        <div className="grid grid-cols-2 gap-2 md:gap-3 my-8 md:my-10 aspect-[4/5] md:aspect-[21/9]">
           <div className="placeholder-gradient image-zoom" />
           <div className="grid grid-rows-2 gap-2 md:gap-3">
             <div className="placeholder-gradient image-zoom" />
@@ -40,49 +52,38 @@ export default async function AppartPage({
         </div>
       )}
 
-      <div className="flex flex-wrap gap-x-10 gap-y-3 pb-8 mb-10 md:mb-14 border-b border-[var(--color-border)]">
-        <div>
-          <p className="text-[var(--foreground)]">{(appart.prixParNuit / 100).toFixed(2)} €</p>
-          <p className="tracking-caps text-xs text-[var(--color-text-secondary)] mt-1">{tA("priceNight")}</p>
-        </div>
-        <div>
-          <p className="text-[var(--foreground)]">{tA("guestsDefault")}</p>
-          <p className="tracking-caps text-xs text-[var(--color-text-secondary)] mt-1">{tA("guests")}</p>
-        </div>
-        <div>
-          <p className="text-[var(--foreground)]">{tA("bedroomsDefault")}</p>
-          <p className="tracking-caps text-xs text-[var(--color-text-secondary)] mt-1">{tA("bedrooms")}</p>
-        </div>
-        <div>
-          <p className="text-[var(--foreground)]">{tA("ratingDefault")}</p>
-          <p className="tracking-caps text-xs text-[var(--color-text-secondary)] mt-1">{tA("rating")}</p>
-        </div>
-      </div>
-
-      <div className="grid md:grid-cols-3 gap-12 md:gap-16">
-        <div className="md:col-span-2">
-          <h1 className="font-serif text-4xl md:text-5xl tracking-tight text-[var(--foreground)]">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+        <div className="md:col-span-7">
+          <h1 className="display-2 text-5xl md:text-7xl text-[var(--foreground)]">
             {nom}
           </h1>
-          <p className="mt-6 text-[var(--color-text-secondary)] leading-relaxed text-lg">
+          <p className="tracking-caps-wide text-[var(--color-text-secondary)] mt-4">
+            {tA("guestsDefault")} · {tA("bedroomsDefault")} · {tA("ratingDefault")}
+          </p>
+          <p className="mt-6 font-serif italic text-[var(--color-text-secondary)] leading-relaxed text-lg">
             {desc}
           </p>
 
-          <h2 className="font-serif text-2xl mt-12 mb-4 text-[var(--foreground)]">
+          <div className="editorial-rule mt-10 mb-8" />
+
+          <h2 className="tracking-caps-wide text-[var(--color-text-secondary)] mb-4">
             {tA("amenities")}
           </h2>
           <ul>
             {equip.map((e, i) => (
               <li
                 key={i}
-                className="py-3 border-b border-[var(--color-border)] text-[var(--foreground)] first:border-t"
+                className="py-3 border-b border-[var(--color-border)] text-[var(--foreground)] first:border-t flex gap-4"
               >
+                <span className="section-number w-8 shrink-0">{String(i + 1).padStart(2, "0")}</span>
                 {e}
               </li>
             ))}
           </ul>
 
-          <h2 className="font-serif text-2xl mt-12 mb-6 text-[var(--foreground)]">
+          <div className="editorial-rule mt-10 mb-8" />
+
+          <h2 className="tracking-caps-wide text-[var(--color-text-secondary)] mb-6">
             {tA("hostTitle")}
           </h2>
           <div className="flex items-center gap-4">
@@ -96,14 +97,19 @@ export default async function AppartPage({
           </div>
         </div>
 
-        <div className="md:col-span-1">
-          <div className="md:sticky md:top-8">
-            <RequestForm
-              slug={slug}
-              appartementId={appart.id}
-              prixParNuit={appart.prixParNuit}
-              locale={locale}
-            />
+        <div className="md:col-span-5">
+          <div className="md:sticky md:top-24">
+            <p className="tracking-caps-wide text-[var(--color-text-secondary)] mb-4">
+              {tA("book")}
+            </p>
+            <div className="border border-[var(--color-border)] p-6 md:p-8">
+              <RequestForm
+                slug={slug}
+                appartementId={appart.id}
+                prixParNuit={appart.prixParNuit}
+                locale={locale}
+              />
+            </div>
           </div>
         </div>
       </div>

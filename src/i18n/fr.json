@@ -33,5 +33,16 @@
     "body": "Nous revenons vers vous très rapidement, souvent dans les prochaines heures.",
     "browse": "En attendant, découvrez nos autres appartements",
     "browseCta": "Voir les appartements"
+  },
+  "meta": {
+    "issue": "N° 01",
+    "year": "2026",
+    "addressesLabel": "Adresses",
+    "editorNote": "Note de l'éditeur",
+    "whyLabel": "Pourquoi ici"
+  },
+  "manifesto": {
+    "quote": "Un séjour, ce n'est pas une transaction. C'est une rencontre.",
+    "attribution": "— La maison"
   }
 }

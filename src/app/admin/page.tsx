@@ -14,10 +14,12 @@ export default async function AdminHome() {
   });
   return (
     <div>
-      <div className="flex justify-between items-baseline mb-8">
+      <p className="tracking-caps-wide text-[var(--color-text-secondary)]">Admin</p>
+      <div className="flex justify-between items-baseline mt-3 mb-8">
         <h1 className="font-serif text-3xl tracking-tight text-[var(--foreground)]">Demandes</h1>
         <a href="/admin/calendrier" className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--foreground)] hover:underline underline-offset-4 transition">Voir calendrier</a>
       </div>
+      <div className="editorial-rule mb-8" />
       <table className="w-full border-collapse">
         <thead className="text-left text-xs tracking-caps text-[var(--color-text-secondary)]">
           <tr className="border-b border-[var(--color-border)]">
