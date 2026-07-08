@@ -10,17 +10,6 @@
   --color-warm-hover: #F1E9DA;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0F0D0B;
-    --foreground: #F0E9DC;
-    --color-text-secondary: #B4A794;
-    --color-border: #2A2420;
-    --color-accent: #F0E9DC;
-    --color-accent-hover: #FFFFFF;
-    --color-warm-hover: #1F1A16;
-  }
-}
 
 :root[data-theme="dark"] {
   --background: #0F0D0B;
