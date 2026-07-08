@@ -1,5 +1,5 @@
 {
-  "home": { "title": "Welcome", "subtitle": "Two homes made for you to feel at home — no middlemen." },
+  "home": { "title": "Welcome", "subtitle": "Two homes made for you to feel at home — no middlemen.", "locationLine": "Two apartments, one address — Emmerin, at the gates of Lille." },
   "editorial": { "line": "Every stay begins with a conversation." },
   "pillars": {
     "title": "Why book here",
@@ -10,6 +10,7 @@
   "footer": {
     "tagline": "Direct booking, no middlemen.",
     "contact": "Contact",
+    "phones": "Phone numbers",
     "legal": "Information",
     "mentions": "Legal notice",
     "cgv": "Terms",
@@ -20,7 +21,8 @@
     "guests": "guests", "bedrooms": "bedrooms", "rating": "Rating",
     "guestsDefault": "4 guests", "bedroomsDefault": "2 bedrooms", "ratingDefault": "★ 4.9",
     "hostTitle": "About the host", "hostName": "LO",
-    "hostBio": "Two apartments, one commitment: a stay on human scale, as if staying with a friend."
+    "hostBio": "Two apartments, one commitment: a stay on human scale, as if staying with a friend.",
+    "location": "Emmerin, Nord (near Lille)"
   },
   "form": {
     "name": "Name", "email": "Email", "phone": "Phone",
@@ -35,14 +37,12 @@
     "browseCta": "View apartments"
   },
   "meta": {
-    "issue": "N° 01",
-    "year": "2026",
     "addressesLabel": "Addresses",
     "editorNote": "Editor's note",
     "whyLabel": "Why here"
   },
   "manifesto": {
-    "quote": "A stay is not a transaction. It's a meeting.",
+    "quote": "Welcome. Make yourself at home — for the length of your stay, it's a little bit yours.",
     "attribution": "— The house"
   }
 }

@@ -37,6 +37,9 @@ export default function ApartmentCard({
           </div>
           <div className="pt-5">
             <h2 className="font-serif text-2xl md:text-3xl text-[var(--foreground)]">{nom}</h2>
+            <p className="tracking-caps-wide text-[var(--color-text-secondary)] mt-1">
+              {locale === "fr" ? "Emmerin · Métropole lilloise" : "Emmerin · Lille metropolitan area"}
+            </p>
             <p className="text-sm text-[var(--color-text-secondary)] mt-2 line-clamp-2">
               {descriptionCourte}
             </p>

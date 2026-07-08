@@ -27,7 +27,7 @@ export default async function AppartPage({
     <div>
       <div className="sticky top-[73px] md:top-[89px] z-40 bg-[var(--background)]/95 backdrop-blur -mx-6 md:-mx-10 px-6 md:px-10 py-4 flex items-center justify-between">
         <span className="tracking-caps-wide text-[var(--color-text-secondary)]">
-          N° {String(numero).padStart(2, "0")} · {locale === "fr" ? "Appartement" : "Apartment"} {numero}
+          N° {String(numero).padStart(2, "0")} · {locale === "fr" ? "Appartement" : "Apartment"} {numero} · Emmerin
         </span>
         <span className="tracking-caps-wide text-[var(--foreground)]">
           {(appart.prixParNuit / 100).toFixed(2)} {tA("priceNight")}
@@ -57,6 +57,9 @@ export default async function AppartPage({
           <h1 className="display-2 text-5xl md:text-7xl text-[var(--foreground)]">
             {nom}
           </h1>
+          <p className="mt-3 text-[var(--color-text-secondary)]">
+            {tA("location")}
+          </p>
           <p className="tracking-caps-wide text-[var(--color-text-secondary)] mt-4">
             {tA("guestsDefault")} · {tA("bedroomsDefault")} · {tA("ratingDefault")}
           </p>

@@ -17,7 +17,6 @@ export default async function Home({
   const tM = await getTranslations({ locale, namespace: "meta" });
   const tMan = await getTranslations({ locale, namespace: "manifesto" });
   const apparts = await db.appartement.findMany({ orderBy: { creeLe: "asc" } });
-  const year = new Date().getFullYear();
 
   return (
     <div>
@@ -34,12 +33,11 @@ export default async function Home({
             </p>
           </div>
           <div className="md:col-span-4 md:self-start md:pt-4 animate-fade animate-fade-delayed-2">
-            <p className="section-number">{tM("issue")}</p>
-            <p className="font-serif text-lg text-[var(--foreground)] mt-3">
+            <p className="font-serif text-lg text-[var(--foreground)]">
               {locale === "fr" ? "Deux adresses" : "Two homes"}
             </p>
-            <p className="tracking-caps-wide text-[var(--color-text-secondary)] mt-3">
-              {year} · {locale.toUpperCase()}
+            <p className="mt-3 text-[var(--color-text-secondary)] leading-relaxed">
+              {t("locationLine")}
             </p>
           </div>
         </div>

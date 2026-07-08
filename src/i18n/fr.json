@@ -1,5 +1,5 @@
 {
-  "home": { "title": "Bienvenue", "subtitle": "Deux adresses pensées pour vous sentir chez vous, sans intermédiaire." },
+  "home": { "title": "Bienvenue", "subtitle": "Deux adresses pensées pour vous sentir chez vous, sans intermédiaire.", "locationLine": "Deux appartements, une adresse — Emmerin, aux portes de Lille." },
   "editorial": { "line": "Chaque séjour commence par une conversation." },
   "pillars": {
     "title": "Pourquoi réserver ici",
@@ -10,6 +10,7 @@
   "footer": {
     "tagline": "Réservation directe, sans intermédiaire.",
     "contact": "Contact",
+    "phones": "Téléphones",
     "legal": "Informations",
     "mentions": "Mentions légales",
     "cgv": "CGV",
@@ -20,7 +21,8 @@
     "guests": "voyageurs", "bedrooms": "chambres", "rating": "Note",
     "guestsDefault": "4 voyageurs", "bedroomsDefault": "2 chambres", "ratingDefault": "★ 4.9",
     "hostTitle": "À propos de l'hôte", "hostName": "LO",
-    "hostBio": "Deux appartements, un même engagement : vous offrir un séjour à taille humaine, comme si vous étiez chez un ami."
+    "hostBio": "Deux appartements, un même engagement : vous offrir un séjour à taille humaine, comme si vous étiez chez un ami.",
+    "location": "Emmerin, Nord (près de Lille)"
   },
   "form": {
     "name": "Nom", "email": "Email", "phone": "Téléphone",
@@ -35,14 +37,12 @@
     "browseCta": "Voir les appartements"
   },
   "meta": {
-    "issue": "N° 01",
-    "year": "2026",
     "addressesLabel": "Adresses",
     "editorNote": "Note de l'éditeur",
     "whyLabel": "Pourquoi ici"
   },
   "manifesto": {
-    "quote": "Un séjour, ce n'est pas une transaction. C'est une rencontre.",
+    "quote": "Bienvenue chez nous. Faites comme à la maison — le temps d'un séjour, c'est un peu la vôtre.",
     "attribution": "— La maison"
   }
 }
