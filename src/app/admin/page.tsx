@@ -17,7 +17,10 @@ export default async function AdminHome() {
       <p className="tracking-caps-wide text-[var(--color-text-secondary)]">Admin</p>
       <div className="flex justify-between items-baseline mt-3 mb-8">
         <h1 className="font-serif text-3xl tracking-tight text-[var(--foreground)]">Demandes</h1>
-        <a href="/admin/calendrier" className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--foreground)] hover:underline underline-offset-4 transition">Voir calendrier</a>
+        <div className="flex gap-4">
+          <a href="/admin/calendrier" className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--foreground)] hover:underline underline-offset-4 transition">Voir calendrier</a>
+          <a href="/admin/blocage" className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--foreground)] hover:underline underline-offset-4 transition">Blocage manuel</a>
+        </div>
       </div>
       <div className="editorial-rule mb-8" />
       <table className="w-full border-collapse">
