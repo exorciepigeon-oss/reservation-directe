@@ -17,6 +17,7 @@ model Appartement {
   equipementsFr String[]
   equipementsEn String[]
   photos        String[]
+  videoUrl      String?
   prixParNuit   Int
   icalAirbnb    String?
   icalBooking   String?

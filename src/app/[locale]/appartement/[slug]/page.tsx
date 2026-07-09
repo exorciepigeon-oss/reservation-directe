@@ -2,6 +2,7 @@ import { db } from "@/lib/db";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import RequestForm from "@/components/RequestForm";
+import ApartmentGallery from "@/components/ApartmentGallery";
 
 export const dynamic = "force-dynamic";
 
@@ -35,22 +36,7 @@ export default async function AppartPage({
       </div>
       <div className="editorial-rule -mx-6 md:-mx-10" />
 
-      {photos.length > 0 ? (
-        <div className="aspect-[4/5] md:aspect-[21/9] overflow-hidden placeholder-gradient image-zoom my-8 md:my-10 -mx-6 md:mx-0">
-          <img src={photos[0]} alt={nom} className="w-full h-full object-cover" />
-        </div>
-      ) : (
-        <div className="grid grid-cols-2 gap-2 md:gap-3 my-8 md:my-10 aspect-[4/5] md:aspect-[21/9]">
-          <div className="placeholder-gradient image-zoom" />
-          <div className="grid grid-rows-2 gap-2 md:gap-3">
-            <div className="placeholder-gradient image-zoom" />
-            <div className="grid grid-cols-2 gap-2 md:gap-3">
-              <div className="placeholder-gradient image-zoom" />
-              <div className="placeholder-gradient image-zoom" />
-            </div>
-          </div>
-        </div>
-      )}
+      <ApartmentGallery photos={photos} videoUrl={appart.videoUrl} nom={nom} locale={locale} />
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
         <div className="md:col-span-7">
