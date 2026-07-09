@@ -22,13 +22,13 @@
 }
 
 :root[data-theme="light"] {
-  --background: #F8F4EC;
+  --background: #FDFBF7;
   --foreground: #1F1A15;
   --color-text-secondary: #78655A;
-  --color-border: #E8DFD1;
+  --color-border: #EDE6DA;
   --color-accent: #2A1F17;
   --color-accent-hover: #3D2E22;
-  --color-warm-hover: #F1E9DA;
+  --color-warm-hover: #F5EFE3;
 }
 
 @theme inline {
