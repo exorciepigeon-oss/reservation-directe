@@ -9,7 +9,8 @@ export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
 ) {
-  const { slug } = await params;
+  const { slug: raw } = await params;
+  const slug = raw.replace(/\.ics$/i, "");
   const appart = await db.appartement.findUnique({ where: { slug } });
   if (!appart) return NextResponse.json({ error: "not found" }, { status: 404 });
 
