@@ -22,15 +22,18 @@ export async function GET(req: NextRequest) {
       if (!url) continue;
       try {
         const jours = await fetchIcal(url);
-        await db.$transaction([
-          db.dateBloquee.deleteMany({
-            where: { appartementId: a.id, source: source as any },
-          }),
-          ...jours.map(date => db.dateBloquee.create({
-            data: { appartementId: a.id, date, source: source as any },
-          })),
-        ]);
-        rapport.push({ appart: a.slug, source, count: jours.length });
+        const uniqueDates = Array.from(new Set(jours.map(d => d.toISOString().slice(0, 10)))).map(s => new Date(s));
+        await db.dateBloquee.deleteMany({
+          where: { appartementId: a.id, source: source as any },
+        });
+        const rows = uniqueDates.map(date => ({
+          appartementId: a.id, date, source: source as any,
+        }));
+        const r = await db.dateBloquee.createMany({
+          data: rows,
+          skipDuplicates: true,
+        });
+        rapport.push({ appart: a.slug, source, inserted: r.count, total: uniqueDates.length });
       } catch (e: any) {
         rapport.push({ appart: a.slug, source, error: e.message });
       }
