@@ -14,10 +14,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const isFr = locale === "fr";
-  const title = "Reflet des Sens — Réservation directe à Emmerin";
-  const titleEn = "Reflet des Sens — Direct booking in Emmerin";
-  const desc = "Deux appartements design près de Lille (Emmerin, Nord). Réservez en direct, sans commission — spa, jacuzzi, sauna privatifs.";
-  const descEn = "Two design apartments near Lille (Emmerin, Nord). Book direct, no commission — private spa, jacuzzi, sauna.";
+  const title = "Reflet des Sens — Location de logement à Emmerin";
+  const titleEn = "Reflet des Sens — Apartment rentals in Emmerin";
+  const desc = "Deux appartements design à Emmerin, près de Lille. Spa, jacuzzi, sauna privatifs. Sans intermédiaire.";
+  const descEn = "Two design apartments in Emmerin, near Lille. Private spa, jacuzzi, sauna. No middlemen.";
   const url = `https://www.refletdessens.com/${locale}`;
   return {
     metadataBase: new URL("https://www.refletdessens.com"),
@@ -32,7 +32,7 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: "https://res.cloudinary.com/o1l9fcj3/image/upload/c_fill,w_1200,h_630,q_auto,f_jpg/v1783601658/image00001_fhs7k0.jpg",
+          url: "https://res.cloudinary.com/o1l9fcj3/image/upload/c_fill,w_1200,h_630,q_auto,f_jpg/v1783601655/image00003_mjluh4.jpg",
           width: 1200,
           height: 630,
           alt: "Reflet des Sens",
@@ -43,7 +43,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: isFr ? title : titleEn,
       description: isFr ? desc : descEn,
-      images: ["https://res.cloudinary.com/o1l9fcj3/image/upload/c_fill,w_1200,h_630,q_auto,f_jpg/v1783601658/image00001_fhs7k0.jpg"],
+      images: ["https://res.cloudinary.com/o1l9fcj3/image/upload/c_fill,w_1200,h_630,q_auto,f_jpg/v1783601655/image00003_mjluh4.jpg"],
     },
     alternates: {
       canonical: url,
