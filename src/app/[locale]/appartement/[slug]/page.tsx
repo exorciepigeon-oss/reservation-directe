@@ -3,8 +3,52 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import RequestForm from "@/components/RequestForm";
 import ApartmentGallery from "@/components/ApartmentGallery";
+import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const appart = await db.appartement.findUnique({ where: { slug } });
+  if (!appart) return {};
+  const isFr = locale === "fr";
+  const name = isFr ? appart.nomFr : appart.nomEn;
+  const desc = (isFr ? appart.descriptionFr : appart.descriptionEn).split("\n\n")[0];
+  const image = appart.photos[0]
+    ? `${appart.photos[0].replace("/upload/", "/upload/c_fill,w_1200,h_630,q_auto,f_jpg/")}`
+    : undefined;
+  const url = `https://www.refletdessens.com/${locale}/appartement/${slug}`;
+  return {
+    title: `${name} — Reflet des Sens`,
+    description: desc,
+    openGraph: {
+      title: name,
+      description: desc,
+      url,
+      siteName: "Reflet des Sens",
+      locale: isFr ? "fr_FR" : "en_US",
+      type: "website",
+      images: image ? [{ url: image, width: 1200, height: 630, alt: name }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: name,
+      description: desc,
+      images: image ? [image] : undefined,
+    },
+    alternates: {
+      canonical: url,
+      languages: {
+        fr: `https://www.refletdessens.com/fr/appartement/${slug}`,
+        en: `https://www.refletdessens.com/en/appartement/${slug}`,
+      },
+    },
+  };
+}
 
 export default async function AppartPage({
   params,

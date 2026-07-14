@@ -4,6 +4,57 @@ import { Fraunces, Inter } from "next/font/google";
 import "../globals.css";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
+import { Analytics } from "@vercel/analytics/next";
+import type { Metadata } from "next";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const isFr = locale === "fr";
+  const title = "Reflet des Sens — Réservation directe à Emmerin";
+  const titleEn = "Reflet des Sens — Direct booking in Emmerin";
+  const desc = "Deux appartements design près de Lille (Emmerin, Nord). Réservez en direct, sans commission — spa, jacuzzi, sauna privatifs.";
+  const descEn = "Two design apartments near Lille (Emmerin, Nord). Book direct, no commission — private spa, jacuzzi, sauna.";
+  const url = `https://www.refletdessens.com/${locale}`;
+  return {
+    metadataBase: new URL("https://www.refletdessens.com"),
+    title: isFr ? title : titleEn,
+    description: isFr ? desc : descEn,
+    openGraph: {
+      title: isFr ? title : titleEn,
+      description: isFr ? desc : descEn,
+      url,
+      siteName: "Reflet des Sens",
+      locale: isFr ? "fr_FR" : "en_US",
+      type: "website",
+      images: [
+        {
+          url: "https://res.cloudinary.com/o1l9fcj3/image/upload/c_fill,w_1200,h_630,q_auto,f_jpg/v1783601658/image00001_fhs7k0.jpg",
+          width: 1200,
+          height: 630,
+          alt: "Reflet des Sens",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: isFr ? title : titleEn,
+      description: isFr ? desc : descEn,
+      images: ["https://res.cloudinary.com/o1l9fcj3/image/upload/c_fill,w_1200,h_630,q_auto,f_jpg/v1783601658/image00001_fhs7k0.jpg"],
+    },
+    alternates: {
+      canonical: url,
+      languages: {
+        fr: "https://www.refletdessens.com/fr",
+        en: "https://www.refletdessens.com/en",
+      },
+    },
+    icons: { icon: "/icon.png", apple: "/apple-icon.png" },
+  };
+}
 
 const noFoucScript = `
 (function () {
@@ -108,6 +159,7 @@ export default async function LocaleLayout({
             </div>
           </footer>
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );
