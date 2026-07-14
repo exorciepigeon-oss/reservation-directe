@@ -5,13 +5,69 @@ import DemandeRow from "@/components/admin/DemandeRow";
 
 export const dynamic = "force-dynamic";
 
+function toRowProps(d: any) {
+  return {
+    id: d.id,
+    nomClient: d.nomClient,
+    emailClient: d.emailClient,
+    dateArrivee: d.dateArrivee.toISOString().slice(0, 10),
+    dateDepart: d.dateDepart.toISOString().slice(0, 10),
+    montant: d.montant,
+    statut: d.statut,
+    appartementNom: d.appartement.nomFr,
+  };
+}
+
+function Table({ demandes, showCountdown }: { demandes: any[]; showCountdown?: boolean }) {
+  return (
+    <table className="w-full border-collapse">
+      <thead className="text-left text-xs tracking-caps text-[var(--color-text-secondary)]">
+        <tr className="border-b border-[var(--color-border)]">
+          <th className="p-3 font-normal">Appart</th>
+          <th className="p-3 font-normal">Client</th>
+          <th className="p-3 font-normal">Dates</th>
+          <th className="p-3 font-normal">Montant</th>
+          <th className="p-3 font-normal">Statut</th>
+          <th className="p-3 font-normal">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {demandes.map(d => (
+          <DemandeRow key={d.id} demande={toRowProps(d)} showCountdown={showCountdown} />
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 export default async function AdminHome() {
   if (!(await isAdmin())) redirect("/admin/login");
-  const demandes = await db.demande.findMany({
-    include: { appartement: true },
-    orderBy: { creeLe: "desc" },
-    take: 100,
-  });
+
+  const now = new Date();
+  const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+
+  const [aVenir, historique] = await Promise.all([
+    db.demande.findMany({
+      where: {
+        statut: { in: ["EN_ATTENTE", "ACCEPTEE_ATTENTE_PAIEMENT", "PAYEE_CONFIRMEE"] },
+        dateArrivee: { gte: today },
+      },
+      include: { appartement: true },
+      orderBy: { dateArrivee: "asc" },
+    }),
+    db.demande.findMany({
+      where: {
+        OR: [
+          { dateDepart: { lt: today } },
+          { statut: { in: ["REFUSEE", "EXPIREE", "ANNULEE"] } },
+        ],
+      },
+      include: { appartement: true },
+      orderBy: { dateDepart: "desc" },
+      take: 100,
+    }),
+  ]);
+
   return (
     <div>
       <p className="tracking-caps-wide text-[var(--color-text-secondary)]">Admin</p>
@@ -23,32 +79,32 @@ export default async function AdminHome() {
         </div>
       </div>
       <div className="editorial-rule mb-8" />
-      <table className="w-full border-collapse">
-        <thead className="text-left text-xs tracking-caps text-[var(--color-text-secondary)]">
-          <tr className="border-b border-[var(--color-border)]">
-            <th className="p-3 font-normal">Appart</th>
-            <th className="p-3 font-normal">Client</th>
-            <th className="p-3 font-normal">Dates</th>
-            <th className="p-3 font-normal">Montant</th>
-            <th className="p-3 font-normal">Statut</th>
-            <th className="p-3 font-normal">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {demandes.map(d => (
-            <DemandeRow key={d.id} demande={{
-              id: d.id,
-              nomClient: d.nomClient,
-              emailClient: d.emailClient,
-              dateArrivee: d.dateArrivee.toISOString().slice(0,10),
-              dateDepart: d.dateDepart.toISOString().slice(0,10),
-              montant: d.montant,
-              statut: d.statut,
-              appartementNom: d.appartement.nomFr,
-            }} />
-          ))}
-        </tbody>
-      </table>
+
+      <div className="mb-4">
+        <h2 className="font-serif text-xl text-[var(--foreground)]">À venir</h2>
+        <p className="tracking-caps text-xs text-[var(--color-text-secondary)]">
+          À VENIR · {aVenir.length} RÉSERVATION{aVenir.length > 1 ? "S" : ""}
+        </p>
+      </div>
+      {aVenir.length > 0 ? (
+        <Table demandes={aVenir} showCountdown />
+      ) : (
+        <p className="text-sm text-[var(--color-text-secondary)] mb-8">Aucune demande à venir.</p>
+      )}
+
+      <div className="editorial-rule my-10" />
+
+      <div className="mb-4">
+        <h2 className="font-serif text-xl text-[var(--foreground)]">Historique</h2>
+        <p className="tracking-caps text-xs text-[var(--color-text-secondary)]">
+          HISTORIQUE · {historique.length} RÉSERVATION{historique.length > 1 ? "S" : ""}
+        </p>
+      </div>
+      {historique.length > 0 ? (
+        <Table demandes={historique} />
+      ) : (
+        <p className="text-sm text-[var(--color-text-secondary)]">Aucun historique.</p>
+      )}
     </div>
   );
 }

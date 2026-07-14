@@ -32,6 +32,7 @@ enum StatutDemande {
   ACCEPTEE_ATTENTE_PAIEMENT
   PAYEE_CONFIRMEE
   EXPIREE
+  ANNULEE
 }
 
 model Demande {
