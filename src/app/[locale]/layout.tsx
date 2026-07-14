@@ -52,7 +52,7 @@ export default async function LocaleLayout({
                 aria-label="Reflet des Sens"
               >
                 <img
-                  src="https://res.cloudinary.com/o1l9fcj3/image/upload/v1783605350/IMG_2200-removebg-preview_ckihho.png"
+                  src="https://res.cloudinary.com/o1l9fcj3/image/upload/v1784068213/Logo_site_BN_l8bbcn.png"
                   alt="Reflet des Sens"
                   className="h-12 w-12 md:h-14 md:w-14 object-contain"
                 />
@@ -71,7 +71,7 @@ export default async function LocaleLayout({
             <div className="max-w-[1200px] mx-auto px-6 md:px-10 py-12 md:py-16 grid md:grid-cols-3 gap-10 text-sm">
               <div>
                 <img
-                  src="https://res.cloudinary.com/o1l9fcj3/image/upload/v1783605350/IMG_2200-removebg-preview_ckihho.png"
+                  src="https://res.cloudinary.com/o1l9fcj3/image/upload/v1784068213/Logo_site_BN_l8bbcn.png"
                   alt="Reflet des Sens"
                   className="h-16 w-16 object-contain"
                 />

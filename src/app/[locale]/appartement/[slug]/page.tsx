@@ -76,7 +76,11 @@ export default async function AppartPage({
             {tA("hostTitle")}
           </h2>
           <div className="flex items-center gap-4">
-            <div className="w-20 h-20 rounded-full placeholder-gradient shrink-0" />
+            <img
+              src="https://res.cloudinary.com/o1l9fcj3/image/upload/c_fill,g_face,w_120,h_120,q_auto,f_auto/v1784068213/b81524ef-164c-4346-91e7-0302b1f33023_zdkay4.avif"
+              alt={tA("hostName")}
+              className="w-14 h-14 rounded-full object-cover shrink-0 border border-[var(--color-border)]"
+            />
             <div>
               <p className="font-serif text-lg text-[var(--foreground)]">{tA("hostName")}</p>
               <p className="mt-1 text-sm text-[var(--color-text-secondary)] leading-relaxed max-w-md">
