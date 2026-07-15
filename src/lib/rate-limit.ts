@@ -35,6 +35,33 @@ export async function isRateLimited(key: string, windowSeconds: number): Promise
   }
 }
 
+export async function checkAttempts(
+  key: string,
+  maxAttempts: number,
+  windowSeconds: number
+): Promise<{ blocked: boolean; remaining: number }> {
+  const now = new Date();
+  const expiresAt = new Date(now.getTime() + windowSeconds * 1000);
+
+  const existing = await db.rateLimit.findUnique({ where: { key } });
+  if (!existing || existing.expiresAt < now) {
+    await db.rateLimit.upsert({
+      where: { key },
+      create: { key, hits: 1, expiresAt },
+      update: { hits: 1, expiresAt },
+    });
+    return { blocked: false, remaining: maxAttempts - 1 };
+  }
+  if (existing.hits >= maxAttempts) {
+    return { blocked: true, remaining: 0 };
+  }
+  await db.rateLimit.update({
+    where: { key },
+    data: { hits: { increment: 1 } },
+  });
+  return { blocked: false, remaining: maxAttempts - existing.hits - 1 };
+}
+
 export function getClientIp(req: Request): string {
   const fwd = req.headers.get("x-forwarded-for");
   if (fwd) return fwd.split(",")[0].trim();

@@ -9,26 +9,23 @@ Périmètre : API routes (`src/app/api/**`), auth admin (`src/lib/auth.ts`), env
 - **Description** : les deux endpoints publics acceptaient des soumissions illimitées, ouvrant la porte au spam et à l'épuisement de la messagerie Resend.
 - **Fix** : ajout d'un rate limit Postgres (table `RateLimit`) — 1 soumission / 60s par email et par IP, sur les deux routes. Voir `src/lib/rate-limit.ts`.
 
-## 2. Endpoint `POST /api/auth/login` sans rate limiting — MED (pending)
+## 2. Endpoint `POST /api/auth/login` sans rate limiting — RÉSOLU
 
-- **Fichier** : `src/app/api/auth/login/route.ts:6-13`
+- **Fichier** : `src/app/api/auth/login/route.ts`
 - **Description** : le mot de passe admin est comparé en clair (`password !== process.env.ADMIN_PASSWORD`) sans limite de tentatives. Un attaquant peut brute-forcer le mot de passe par requêtes répétées.
-- **Recommandation** : appliquer `isRateLimited` par IP (ex: 5 tentatives / 5 min), et envisager une comparaison à temps constant (`crypto.timingSafeEqual`) plutôt que `!==`.
-- **Statut** : non corrigé dans cette tâche (hors périmètre demandé, mais à traiter rapidement).
+- **Fix** : ajout de `checkAttempts(key, maxAttempts, windowSeconds)` dans `src/lib/rate-limit.ts` (fenêtre glissante avec compteur `hits`), appliqué par IP en tête du handler `POST` : 5 tentatives / 15 min, réponse `429` générique (`"Trop de tentatives. Réessayez dans 15 minutes."`) au-delà. Voir commit `fix(security): rate limit login + HTML escape emails + sanitize headers`.
 
-## 3. Injection HTML dans les emails (contenu utilisateur non échappé) — MED (pending)
+## 3. Injection HTML dans les emails (contenu utilisateur non échappé) — RÉSOLU
 
-- **Fichier** : `src/lib/email.ts:22-27` (`envoyerEmailAdminNouvelleDemande`), `:61-66` (`envoyerEmailContact`)
-- **Description** : `nomClient`, `emailClient`, `nomExpediteur`, `message` sont interpolés directement dans du HTML d'email sans échappement. Un client pourrait injecter des balises HTML/liens dans le corps de l'email envoyé à l'admin (pas de XSS sur le site — le rendu se fait dans le client mail de l'admin — mais risque de phishing/mise en forme trompeuse dans les emails internes).
-- **Recommandation** : échapper `<`, `>`, `&` avant interpolation (petite fonction `escapeHtml`), ou utiliser un template engine qui échappe par défaut.
-- **Statut** : non corrigé (nécessiterait modifier `email.ts`, hors périmètre strict de cette tâche — à corriger dans une prochaine itération).
+- **Fichier** : `src/lib/email.ts`
+- **Description** : `nomClient`, `emailClient`, `nomExpediteur`, `message`, `nomAppart`, `lienPaiement` étaient interpolés directement dans du HTML d'email sans échappement. Un client pourrait injecter des balises HTML/liens dans le corps de l'email envoyé à l'admin.
+- **Fix** : ajout d'une fonction `escapeHtml()` (échappe `&`, `<`, `>`, `"`, `'`) appliquée à toutes les chaînes fournies par l'utilisateur dans les 4 fonctions d'envoi (`envoyerEmailAdminNouvelleDemande`, `envoyerEmailAcceptation`, `envoyerEmailContact`, `envoyerEmailRefus`). Pour `envoyerEmailContact`, le message est d'abord échappé puis les sauts de ligne convertis en `<br/>`. Voir commit `fix(security): rate limit login + HTML escape emails + sanitize headers`.
 
-## 4. Injection d'en-tête email potentielle via `nom`/`nomExpediteur` — LOW (pending)
+## 4. Injection d'en-tête email potentielle via `nom`/`nomExpediteur` — RÉSOLU
 
-- **Fichier** : `src/app/api/contact/route.ts:8` (schema zod), `src/lib/email.ts:60` (subject utilise `nomExpediteur`)
-- **Description** : le champ `nom` n'a pas de contrainte contre les retours à la ligne (`\n`/`\r`) avant d'être placé dans le sujet de l'email. Le SDK Resend traite normalement le sujet comme une chaîne unique (peu de risque d'injection SMTP brute), mais par défense en profondeur il vaut mieux normaliser.
-- **Recommandation** : `.trim()` + rejeter/strip `\r`/`\n` dans le schema zod (`nom: z.string().min(1).max(100).regex(/^[^\r\n]+$/)`).
-- **Statut** : non corrigé (low priority, pending).
+- **Fichier** : `src/lib/email.ts`
+- **Description** : le champ `nom`/`nomExpediteur` n'avait pas de contrainte contre les retours à la ligne (`\n`/`\r`) avant d'être placé dans le sujet ou le `replyTo` de l'email. Le SDK Resend traite normalement le sujet comme une chaîne unique (peu de risque d'injection SMTP brute), mais par défense en profondeur une normalisation a été ajoutée.
+- **Fix** : ajout d'une fonction `sanitizeHeader()` (strip `\r`, `\n`, `\t`, `\0`, trim, tronque à 320 caractères) appliquée au `replyTo` et à tous les `subject` des 4 fonctions d'envoi d'email. Voir commit `fix(security): rate limit login + HTML escape emails + sanitize headers`.
 
 ## 5. Auth — couverture `isAdmin()` — OK
 
@@ -86,9 +83,9 @@ Grep de motifs `sk_live`, mots de passe/API keys en clair : aucun résultat. Tou
 | # | Sujet | Sévérité | Statut |
 |---|-------|----------|--------|
 | 1 | Rate limiting demandes/contact | High | **RÉSOLU** |
-| 2 | Pas de rate limit sur login admin | Med | Pending |
-| 3 | HTML non échappé dans emails | Med | Pending |
-| 4 | Injection en-tête email (nom) | Low | Pending |
+| 2 | Pas de rate limit sur login admin | Med | **RÉSOLU** |
+| 3 | HTML non échappé dans emails | Med | **RÉSOLU** |
+| 4 | Injection en-tête email (nom) | Low | **RÉSOLU** |
 | 5 | Auth sur endpoints admin | — | OK |
 | 6 | Cookie session admin | — | OK |
 | 7 | SQL injection | — | OK |

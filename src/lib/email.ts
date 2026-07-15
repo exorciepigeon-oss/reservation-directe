@@ -6,6 +6,20 @@ function client() {
   return new Resend(process.env.RESEND_API_KEY);
 }
 
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function sanitizeHeader(s: string): string {
+  // Strip CR/LF and control chars — prevents email header injection
+  return s.replace(/[\r\n\t\0]/g, "").trim().slice(0, 320);
+}
+
 export async function envoyerEmailAdminNouvelleDemande(demande: {
   id: string;
   nomClient: string;
@@ -18,10 +32,10 @@ export async function envoyerEmailAdminNouvelleDemande(demande: {
   await client().emails.send({
     from: FROM,
     to: process.env.ADMIN_EMAIL!,
-    subject: `Nouvelle demande — ${demande.nomAppart}`,
+    subject: sanitizeHeader(`Nouvelle demande — ${demande.nomAppart}`),
     html: `
-      <p>Nouvelle demande de <strong>${demande.nomClient}</strong> (${demande.emailClient}).</p>
-      <p>Appart : ${demande.nomAppart}</p>
+      <p>Nouvelle demande de <strong>${escapeHtml(demande.nomClient)}</strong> (${escapeHtml(demande.emailClient)}).</p>
+      <p>Appart : ${escapeHtml(demande.nomAppart)}</p>
       <p>Du ${demande.dateArrivee.toISOString().slice(0,10)} au ${demande.dateDepart.toISOString().slice(0,10)}</p>
       <p>Montant : ${(demande.montant/100).toFixed(2)} €</p>
       <p><a href="${process.env.SITE_URL}/admin">Ouvrir l'admin</a></p>
@@ -36,12 +50,12 @@ export async function envoyerEmailAcceptation(dest: string, opts: {
   await client().emails.send({
     from: FROM,
     to: dest,
-    subject: `Votre réservation — ${opts.nomAppart}`,
+    subject: sanitizeHeader(`Votre réservation — ${opts.nomAppart}`),
     html: `
-      <p>Bonjour ${opts.nomClient},</p>
-      <p>Votre demande est acceptée pour <strong>${opts.nomAppart}</strong> du ${opts.arrivee.toISOString().slice(0,10)} au ${opts.depart.toISOString().slice(0,10)}.</p>
+      <p>Bonjour ${escapeHtml(opts.nomClient)},</p>
+      <p>Votre demande est acceptée pour <strong>${escapeHtml(opts.nomAppart)}</strong> du ${opts.arrivee.toISOString().slice(0,10)} au ${opts.depart.toISOString().slice(0,10)}.</p>
       <p>Montant : <strong>${(opts.montant/100).toFixed(2)} €</strong></p>
-      <p><a href="${opts.lienPaiement}">Payer en ligne</a></p>
+      <p><a href="${escapeHtml(opts.lienPaiement)}">Payer en ligne</a></p>
       <p>Ce lien expire le ${opts.expirationLien.toISOString().slice(0,10)}.</p>
     `,
   });
@@ -56,13 +70,13 @@ export async function envoyerEmailContact(opts: {
   await client().emails.send({
     from: FROM,
     to: "contact@refletdessens.com",
-    replyTo: opts.emailExpediteur,
-    subject: `Nouveau message — ${opts.nomExpediteur} (${opts.locale.toUpperCase()})`,
+    replyTo: sanitizeHeader(opts.emailExpediteur),
+    subject: sanitizeHeader(`Nouveau message — ${opts.nomExpediteur} (${opts.locale.toUpperCase()})`),
     html: `
-      <p><strong>De :</strong> ${opts.nomExpediteur} &lt;${opts.emailExpediteur}&gt;</p>
-      <p><strong>Langue :</strong> ${opts.locale.toUpperCase()}</p>
+      <p><strong>De :</strong> ${escapeHtml(opts.nomExpediteur)} &lt;${escapeHtml(opts.emailExpediteur)}&gt;</p>
+      <p><strong>Langue :</strong> ${escapeHtml(opts.locale.toUpperCase())}</p>
       <hr/>
-      <p>${opts.message.replace(/\n/g, "<br/>")}</p>
+      <p>${escapeHtml(opts.message).replace(/\n/g, "<br/>")}</p>
     `,
   });
 }
@@ -73,10 +87,10 @@ export async function envoyerEmailRefus(dest: string, opts: {
   await client().emails.send({
     from: FROM,
     to: dest,
-    subject: `Votre demande — ${opts.nomAppart}`,
+    subject: sanitizeHeader(`Votre demande — ${opts.nomAppart}`),
     html: `
-      <p>Bonjour ${opts.nomClient},</p>
-      <p>Malheureusement, ${opts.nomAppart} n'est pas disponible aux dates demandées.</p>
+      <p>Bonjour ${escapeHtml(opts.nomClient)},</p>
+      <p>Malheureusement, ${escapeHtml(opts.nomAppart)} n'est pas disponible aux dates demandées.</p>
       <p>N'hésitez pas à essayer d'autres dates.</p>
     `,
   });
