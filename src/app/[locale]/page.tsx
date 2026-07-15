@@ -167,6 +167,7 @@ export default async function Home({
               descriptionCourte={locale === "fr" ? a.descriptionFr : a.descriptionEn}
               photo={a.photos[0]}
               prixParNuit={a.prixParNuit}
+              prixWeekend={a.prixWeekend}
               locale={locale}
               labelBook={tA("book")}
               suffixPrix={tA("priceNight")}

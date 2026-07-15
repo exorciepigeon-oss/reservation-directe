@@ -128,7 +128,8 @@ export default async function AppartPage({
           N° {String(numero).padStart(2, "0")} · {locale === "fr" ? "Appartement" : "Apartment"} {numero} · Emmerin
         </span>
         <span className="tracking-caps-wide text-[var(--foreground)]">
-          {tA("priceFrom")} {(appart.prixParNuit / 100).toFixed(2)} {tA("priceNight")}
+          {(appart.prixParNuit / 100).toFixed(0)} {tA("priceNight")}
+          <span className="text-[var(--color-text-secondary)]"> · {tA("weekend")} {(appart.prixWeekend / 100).toFixed(0)} {tA("priceNight")}</span>
         </span>
       </div>
       <div className="editorial-rule -mx-6 md:-mx-10" />
