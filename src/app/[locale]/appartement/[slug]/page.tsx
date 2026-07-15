@@ -137,7 +137,8 @@ export default async function AppartPage({
       <ApartmentGallery photos={photos} videoUrl={appart.videoUrl} nom={nom} locale={locale} />
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-        <div className="md:col-span-7">
+        {/* Header + host — mobile order 1, desktop top-left */}
+        <div className="order-1 md:col-span-7 md:col-start-1 md:row-start-1">
           <h1 className="display-2 text-5xl md:text-7xl text-[var(--foreground)]">
             {nom}
           </h1>
@@ -150,23 +151,6 @@ export default async function AppartPage({
           <p className="mt-6 font-serif italic text-[var(--color-text-secondary)] leading-relaxed text-lg">
             {desc}
           </p>
-
-          <div className="editorial-rule mt-10 mb-8" />
-
-          <h2 className="tracking-caps-wide text-[var(--color-text-secondary)] mb-4">
-            {tA("amenities")}
-          </h2>
-          <ul>
-            {equip.map((e, i) => (
-              <li
-                key={i}
-                className="py-3 border-b border-[var(--color-border)] text-[var(--foreground)] first:border-t flex gap-4"
-              >
-                <span className="section-number w-8 shrink-0">{String(i + 1).padStart(2, "0")}</span>
-                {e}
-              </li>
-            ))}
-          </ul>
 
           <div className="editorial-rule mt-10 mb-8" />
 
@@ -188,7 +172,8 @@ export default async function AppartPage({
           </div>
         </div>
 
-        <div className="md:col-span-5">
+        {/* Booking — mobile order 2, desktop right column spanning both rows */}
+        <div className="order-2 md:order-2 md:col-span-5 md:col-start-8 md:row-start-1 md:row-span-2">
           <div className="md:sticky md:top-24">
             <p className="tracking-caps-wide text-[var(--color-text-secondary)] mb-4">
               {tA("book")}
@@ -206,6 +191,25 @@ export default async function AppartPage({
               />
             </div>
           </div>
+        </div>
+
+        {/* Amenities — mobile order 3 (bottom), desktop under header */}
+        <div className="order-3 md:col-span-7 md:col-start-1 md:row-start-2">
+          <div className="editorial-rule md:mt-0 mt-2 mb-8" />
+          <h2 className="tracking-caps-wide text-[var(--color-text-secondary)] mb-4">
+            {tA("amenities")}
+          </h2>
+          <ul>
+            {equip.map((e, i) => (
+              <li
+                key={i}
+                className="py-3 border-b border-[var(--color-border)] text-[var(--foreground)] first:border-t flex gap-4"
+              >
+                <span className="section-number w-8 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+                {e}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </div>
