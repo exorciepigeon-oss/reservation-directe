@@ -30,7 +30,7 @@ export default function AdminLogin() {
           placeholder="Mot de passe"
         />
         {err && <div className="text-red-700 text-sm">{err}</div>}
-        <button className="w-full bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white py-3.5 tracking-caps text-xs transition">Entrer</button>
+        <button className="w-full bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--background)] py-3.5 tracking-caps text-xs transition">Entrer</button>
       </form>
     </div>
   );

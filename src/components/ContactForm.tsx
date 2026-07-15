@@ -50,7 +50,7 @@ export default function ContactForm({ locale }: { locale: string }) {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-full bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white py-3 tracking-caps-wide text-sm transition disabled:opacity-50"
+        className="w-full bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--background)] py-3 tracking-caps-wide text-sm transition disabled:opacity-50"
       >
         {status === "loading" ? "..." : t("submit")}
       </button>

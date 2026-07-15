@@ -78,7 +78,7 @@ export default function AvailabilityCalendar({ slug, onSelect }: Props) {
               key={d.toISOString()}
               onClick={() => handleClick(d)}
               disabled={blocked}
-              className={`aspect-square md:h-11 text-sm transition duration-300 ${!isSameMonth(d, cursor) ? "text-neutral-300" : "text-[var(--foreground)]"} ${blocked ? "text-[var(--color-text-secondary)] line-through cursor-not-allowed opacity-50" : "hover:bg-[var(--color-warm-hover)]"} ${selected ? "bg-[var(--color-accent)] text-white" : ""} ${range && !selected ? "bg-[var(--color-warm-hover)]" : ""}`}
+              className={`aspect-square md:h-11 text-sm transition duration-300 ${!isSameMonth(d, cursor) ? "text-neutral-300" : "text-[var(--foreground)]"} ${blocked ? "text-[var(--color-text-secondary)] line-through cursor-not-allowed opacity-50" : "hover:bg-[var(--color-warm-hover)]"} ${selected ? "bg-[var(--color-accent)] text-[var(--background)]" : ""} ${range && !selected ? "bg-[var(--color-warm-hover)]" : ""}`}
             >
               {format(d, "d")}
             </button>

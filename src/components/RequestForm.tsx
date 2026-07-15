@@ -67,7 +67,7 @@ export default function RequestForm({
         {error && <div className="text-red-700 text-sm">{error}</div>}
         <button
           disabled={loading}
-          className="w-full bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white py-3.5 tracking-caps text-xs transition duration-300 disabled:opacity-50 hover:scale-[1.01]"
+          className="w-full bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--background)] py-3.5 tracking-caps text-xs transition duration-300 disabled:opacity-50 hover:scale-[1.01]"
         >
           {loading ? "..." : t("submit")}
         </button>

@@ -112,7 +112,7 @@ export default function DemandeRow({ demande, showCountdown }: Props) {
         <div className="flex gap-3 text-xs tracking-caps flex-wrap">
           {demande.statut === "EN_ATTENTE" && (
             <>
-              <button disabled={busy} onClick={() => action("accepter")} className="px-3 py-1.5 bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white transition">Accepter</button>
+              <button disabled={busy} onClick={() => action("accepter")} className="px-3 py-1.5 bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--background)] transition">Accepter</button>
               <button disabled={busy} onClick={() => action("refuser")} className="px-3 py-1.5 border border-[var(--color-border)] text-red-700 hover:border-red-700 transition">Refuser</button>
             </>
           )}
