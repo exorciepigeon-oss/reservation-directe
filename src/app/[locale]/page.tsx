@@ -17,8 +17,59 @@ export default async function Home({
   const tMan = await getTranslations({ locale, namespace: "manifesto" });
   const apparts = await db.appartement.findMany({ orderBy: { creeLe: "asc" } });
 
+  const isFr = locale === "fr";
+  const businessDescription = isFr
+    ? "Deux appartements design à Emmerin, près de Lille. Spa, jacuzzi, sauna privatifs. Sans intermédiaire."
+    : "Two design apartments in Emmerin, near Lille. Private spa, jacuzzi, sauna. No middlemen.";
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LodgingBusiness",
+        "@id": "https://www.refletdessens.com/#business",
+        name: "Reflet des Sens",
+        url: "https://www.refletdessens.com",
+        logo: "https://res.cloudinary.com/o1l9fcj3/image/upload/v1784068213/Logo_site_BN_l8bbcn.png",
+        image: "https://res.cloudinary.com/o1l9fcj3/image/upload/v1783601655/image00003_mjluh4.jpg",
+        description: businessDescription,
+        email: "contact@refletdessens.com",
+        telephone: ["+33612474852", "+33672879115"],
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Emmerin",
+          addressRegion: "Hauts-de-France",
+          postalCode: "59320",
+          addressCountry: "FR",
+        },
+        priceRange: "€€",
+        amenityFeature: [
+          { "@type": "LocationFeatureSpecification", name: "Wi-Fi", value: true },
+          { "@type": "LocationFeatureSpecification", name: "Parking", value: true },
+          { "@type": "LocationFeatureSpecification", name: "Jacuzzi", value: true },
+          { "@type": "LocationFeatureSpecification", name: "Sauna", value: true },
+          { "@type": "LocationFeatureSpecification", name: "Salle de sport", value: true },
+          { "@type": "LocationFeatureSpecification", name: "Climatisation", value: true },
+          { "@type": "LocationFeatureSpecification", name: "Borne recharge VE", value: true },
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.refletdessens.com/#website",
+        url: "https://www.refletdessens.com",
+        name: "Reflet des Sens",
+        publisher: { "@id": "https://www.refletdessens.com/#business" },
+        inLanguage: ["fr-FR", "en-US"],
+      },
+    ],
+  };
+
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* SECTION 1 — HERO */}
       <section className="min-h-[85vh] flex flex-col justify-center">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-10">

@@ -68,8 +68,61 @@ export default async function AppartPage({
   const allApparts = await db.appartement.findMany({ orderBy: { creeLe: "asc" }, select: { slug: true } });
   const numero = Math.max(1, allApparts.findIndex(a => a.slug === slug) + 1);
 
+  const pageUrl = `https://www.refletdessens.com/${locale}/appartement/${slug}`;
+  const floorSizeValue = slug === "appart-2" ? "45" : "50";
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Accommodation",
+        "@id": `${pageUrl}#accommodation`,
+        name: nom,
+        url: pageUrl,
+        image: photos.slice(0, 6),
+        description: desc,
+        numberOfRooms: 1,
+        occupancy: { "@type": "QuantitativeValue", maxValue: 4 },
+        floorSize: { "@type": "QuantitativeValue", value: floorSizeValue, unitCode: "MTK" },
+        amenityFeature: equip.map((e) => ({
+          "@type": "LocationFeatureSpecification",
+          name: e,
+          value: true,
+        })),
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Emmerin",
+          addressRegion: "Hauts-de-France",
+          postalCode: "59320",
+          addressCountry: "FR",
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Reflet des Sens",
+            item: `https://www.refletdessens.com/${locale}`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: nom,
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="sticky top-[73px] md:top-[89px] z-40 bg-[var(--background)]/95 backdrop-blur -mx-6 md:-mx-10 px-6 md:px-10 py-4 flex items-center justify-between">
         <span className="tracking-caps-wide text-[var(--color-text-secondary)]">
           N° {String(numero).padStart(2, "0")} · {locale === "fr" ? "Appartement" : "Apartment"} {numero} · Emmerin
