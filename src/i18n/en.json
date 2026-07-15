@@ -45,6 +45,10 @@
     "quote": "Welcome. Make yourself at home — for the length of your stay, it's a little bit yours.",
     "attribution": "— The house"
   },
+  "map": {
+    "locationLabel": "Emmerin · Nord (59)",
+    "openMaps": "Open in Google Maps"
+  },
   "social": {
     "sectionLabel": "Our reputation",
     "sectionNumber": "N° 02",
@@ -55,7 +59,7 @@
     "sejoursSuffix": "nights",
     "commentsLabel": "Guest reviews",
     "priceAdvantageBefore": "Booking direct saves you up to",
-    "priceAdvantageAfter": "off elsewhere — no Airbnb or Booking fees."
+    "priceAdvantageAfter": "off elsewhere. No Airbnb or Booking fees."
   },
   "contact": {
     "label": "Contact",

@@ -45,6 +45,10 @@
     "quote": "Bienvenue chez nous. Faites comme à la maison — le temps d'un séjour, c'est un peu la vôtre.",
     "attribution": "— La maison"
   },
+  "map": {
+    "locationLabel": "Emmerin · Nord (59)",
+    "openMaps": "Voir sur Google Maps"
+  },
   "social": {
     "sectionLabel": "Notre réputation",
     "sectionNumber": "N° 02",
@@ -55,7 +59,7 @@
     "sejoursSuffix": "nuits",
     "commentsLabel": "Avis clients",
     "priceAdvantageBefore": "Réserver ici, c'est jusqu'à",
-    "priceAdvantageAfter": "de moins qu'ailleurs — sans frais Airbnb ni Booking."
+    "priceAdvantageAfter": "de moins qu'ailleurs. Sans frais Airbnb ou Booking."
   },
   "contact": {
     "label": "Contact",

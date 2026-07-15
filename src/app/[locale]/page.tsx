@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import ApartmentCard from "@/components/ApartmentCard";
 import StarRating from "@/components/StarRating";
+import FranceMap from "@/components/FranceMap";
 import { getTranslations } from "next-intl/server";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +17,7 @@ export default async function Home({
   const tP = await getTranslations({ locale, namespace: "pillars" });
   const tM = await getTranslations({ locale, namespace: "meta" });
   const tMan = await getTranslations({ locale, namespace: "manifesto" });
+  const tMap = await getTranslations({ locale, namespace: "map" });
   const tS = await getTranslations({ locale, namespace: "social" });
   const apparts = await db.appartement.findMany({ orderBy: { creeLe: "asc" } });
   const config = await db.siteConfig.upsert({
@@ -210,6 +212,24 @@ export default async function Home({
         <p className="tracking-caps-wide text-[var(--color-text-secondary)] mt-6">
           {tMan("attribution")}
         </p>
+      </section>
+
+      {/* SECTION 6 — LOCATION MAP */}
+      <section className="py-16 md:py-24 border-t border-[var(--color-border)]">
+        <div className="max-w-3xl mx-auto text-center px-6">
+          <FranceMap />
+          <p className="tracking-caps-wide text-[var(--color-text-secondary)] mt-6">
+            {tMap("locationLabel")}
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=18+rue+Paul+Lafargue+Emmerin+59320+France"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-block px-6 py-3 border border-[var(--color-border)] tracking-caps-wide text-sm text-[var(--foreground)] hover:border-[var(--foreground)] transition"
+          >
+            {tMap("openMaps")}
+          </a>
+        </div>
       </section>
     </div>
   );
