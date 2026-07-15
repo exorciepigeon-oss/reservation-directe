@@ -47,6 +47,26 @@ export async function envoyerEmailAcceptation(dest: string, opts: {
   });
 }
 
+export async function envoyerEmailContact(opts: {
+  nomExpediteur: string;
+  emailExpediteur: string;
+  message: string;
+  locale: string;
+}) {
+  await client().emails.send({
+    from: FROM,
+    to: "contact@refletdessens.com",
+    replyTo: opts.emailExpediteur,
+    subject: `Nouveau message — ${opts.nomExpediteur} (${opts.locale.toUpperCase()})`,
+    html: `
+      <p><strong>De :</strong> ${opts.nomExpediteur} &lt;${opts.emailExpediteur}&gt;</p>
+      <p><strong>Langue :</strong> ${opts.locale.toUpperCase()}</p>
+      <hr/>
+      <p>${opts.message.replace(/\n/g, "<br/>")}</p>
+    `,
+  });
+}
+
 export async function envoyerEmailRefus(dest: string, opts: {
   nomClient: string; nomAppart: string;
 }) {

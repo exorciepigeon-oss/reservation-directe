@@ -44,5 +44,17 @@
   "manifesto": {
     "quote": "Welcome. Make yourself at home — for the length of your stay, it's a little bit yours.",
     "attribution": "— The house"
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Get in touch",
+    "subtitle": "A question, a special project, a specific request — we usually reply within the day.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Your message",
+    "submit": "Send",
+    "successTitle": "Message sent",
+    "successBody": "Thanks — we'll get back to you soon.",
+    "error": "Something went wrong"
   }
 }

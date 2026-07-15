@@ -44,5 +44,17 @@
   "manifesto": {
     "quote": "Bienvenue chez nous. Faites comme à la maison — le temps d'un séjour, c'est un peu la vôtre.",
     "attribution": "— La maison"
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Écrivez-nous",
+    "subtitle": "Une question, un projet particulier, une demande spécifique — nous répondons en général dans la journée.",
+    "name": "Nom",
+    "email": "Email",
+    "message": "Votre message",
+    "submit": "Envoyer",
+    "successTitle": "Message envoyé",
+    "successBody": "Merci — nous vous recontactons rapidement.",
+    "error": "Une erreur est survenue"
   }
 }

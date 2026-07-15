@@ -112,6 +112,9 @@ export default async function LocaleLayout({
                 </span>
               </a>
               <div className="flex items-center gap-5">
+                <a href={`/${locale}/contact`} className="tracking-caps-wide text-sm text-[var(--color-text-secondary)] hover:text-[var(--foreground)] transition">
+                  {tF("contact")}
+                </a>
                 <LanguageSwitcher />
                 <ThemeToggle />
               </div>
