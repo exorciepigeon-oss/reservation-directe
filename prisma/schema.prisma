@@ -74,6 +74,15 @@ model SiteConfig {
   miseAJour      DateTime @updatedAt
 }
 
+model RateLimit {
+  key       String   @id
+  hits      Int      @default(1)
+  expiresAt DateTime
+  updatedAt DateTime @updatedAt
+
+  @@index([expiresAt])
+}
+
 model DateBloquee {
   id            String        @id @default(cuid())
   appartement   Appartement   @relation(fields: [appartementId], references: [id])

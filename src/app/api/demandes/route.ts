@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { contientDateBloquee, nuitsEntre } from "@/lib/dates";
 import { z } from "zod";
 import { envoyerEmailAdminNouvelleDemande } from "@/lib/email";
+import { isRateLimited, getClientIp } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -29,6 +30,14 @@ export async function POST(req: NextRequest) {
   if (!(arrivee < depart)) {
     return NextResponse.json({ error: "dates invalides" }, { status: 400 });
   }
+
+  const ip = getClientIp(req);
+  const emailKey = `demande:email:${d.emailClient.toLowerCase()}`;
+  const ipKey = `demande:ip:${ip}`;
+  if (await isRateLimited(emailKey, 60) || await isRateLimited(ipKey, 60)) {
+    return NextResponse.json({ error: "Merci d'attendre une minute avant de renvoyer une demande." }, { status: 429 });
+  }
+
   const appart = await db.appartement.findUnique({ where: { id: d.appartementId } });
   if (!appart) return NextResponse.json({ error: "appart introuvable" }, { status: 404 });
 

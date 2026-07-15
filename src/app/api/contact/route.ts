@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { envoyerEmailContact } from "@/lib/email";
+import { isRateLimited, getClientIp } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -17,6 +18,14 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) {
     return NextResponse.json({ error: "invalid", details: parsed.error.issues }, { status: 400 });
   }
+
+  const ip = getClientIp(req);
+  const emailKey = `contact:email:${parsed.data.email.toLowerCase()}`;
+  const ipKey = `contact:ip:${ip}`;
+  if (await isRateLimited(emailKey, 60) || await isRateLimited(ipKey, 60)) {
+    return NextResponse.json({ error: "Merci d'attendre une minute avant de renvoyer un message." }, { status: 429 });
+  }
+
   try {
     await envoyerEmailContact({
       nomExpediteur: parsed.data.nom,
