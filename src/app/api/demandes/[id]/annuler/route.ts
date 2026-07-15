@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { isAdmin } from "@/lib/auth";
+import { annulerEmailProgramme } from "@/lib/email";
 
 export const runtime = "nodejs";
 
@@ -19,6 +20,10 @@ export async function POST(
 
   if (["REFUSEE", "EXPIREE", "ANNULEE"].includes(demande.statut)) {
     return NextResponse.json({ error: "déjà annulée" }, { status: 409 });
+  }
+
+  if (demande.rappelEmailId) {
+    await annulerEmailProgramme(demande.rappelEmailId);
   }
 
   await db.$transaction([

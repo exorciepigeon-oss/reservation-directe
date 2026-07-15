@@ -50,6 +50,7 @@ model Demande {
   statut              StatutDemande @default(EN_ATTENTE)
   stripeSessionId     String?       @unique
   dateExpirationLien  DateTime?
+  rappelEmailId       String?
   creeLe              DateTime      @default(now())
   miseAJour           DateTime      @updatedAt
 

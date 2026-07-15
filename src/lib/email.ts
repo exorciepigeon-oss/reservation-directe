@@ -61,6 +61,57 @@ export async function envoyerEmailAcceptation(dest: string, opts: {
   });
 }
 
+export async function envoyerEmailRappelPaiement(dest: string, opts: {
+  nomClient: string; nomAppart: string; lienPaiement: string;
+  arrivee: Date; depart: Date; montant: number; expirationLien: Date;
+}, scheduledAt: Date): Promise<string | null> {
+  const res = await client().emails.send({
+    from: FROM,
+    to: dest,
+    replyTo: sanitizeHeader(process.env.ADMIN_EMAIL!),
+    subject: sanitizeHeader(`Rappel · votre lien de paiement expire bientôt`),
+    scheduledAt: scheduledAt.toISOString(),
+    html: `
+      <p>Bonjour ${escapeHtml(opts.nomClient)},</p>
+      <p>Petit rappel : votre lien de paiement pour <strong>${escapeHtml(opts.nomAppart)}</strong> expire le ${opts.expirationLien.toISOString().slice(0,10)} à ${opts.expirationLien.toISOString().slice(11,16)} UTC.</p>
+      <p>Dates : du ${opts.arrivee.toISOString().slice(0,10)} au ${opts.depart.toISOString().slice(0,10)}<br/>Montant : <strong>${(opts.montant/100).toFixed(2)} €</strong></p>
+      <p><a href="${escapeHtml(opts.lienPaiement)}">Finaliser le paiement</a></p>
+      <p>Passé ce délai, votre réservation ne sera pas confirmée et les dates seront à nouveau disponibles.</p>
+      <p>À bientôt,<br/>Reflet des Sens</p>
+    `,
+  });
+  return res.data?.id ?? null;
+}
+
+export async function envoyerEmailConfirmationPaiement(dest: string, opts: {
+  nomClient: string; nomAppart: string;
+  arrivee: Date; depart: Date; montant: number;
+}) {
+  await client().emails.send({
+    from: FROM,
+    to: dest,
+    subject: sanitizeHeader(`Réservation confirmée · ${opts.nomAppart}`),
+    html: `
+      <p>Bonjour ${escapeHtml(opts.nomClient)},</p>
+      <p>Votre paiement est bien reçu. Votre séjour à <strong>${escapeHtml(opts.nomAppart)}</strong> est confirmé.</p>
+      <p><strong>Dates :</strong> du ${opts.arrivee.toISOString().slice(0,10)} au ${opts.depart.toISOString().slice(0,10)}<br/>
+      <strong>Montant réglé :</strong> ${(opts.montant/100).toFixed(2)} €</p>
+      <p><strong>Adresse :</strong> 18 rue Paul Lafargue, 59320 Emmerin</p>
+      <p>Nous reprendrons contact avec vous quelques jours avant votre arrivée pour vous transmettre les instructions pratiques (code d'accès, arrivée autonome, wifi, spa).</p>
+      <p>Pour toute question, écrivez-nous à <a href="mailto:contact@refletdessens.com">contact@refletdessens.com</a>.</p>
+      <p>Au plaisir de vous accueillir,<br/>Reflet des Sens</p>
+    `,
+  });
+}
+
+export async function annulerEmailProgramme(id: string): Promise<void> {
+  try {
+    await client().emails.cancel(id);
+  } catch (e) {
+    console.error("cancel scheduled email failed", e);
+  }
+}
+
 export async function envoyerEmailContact(opts: {
   nomExpediteur: string;
   emailExpediteur: string;

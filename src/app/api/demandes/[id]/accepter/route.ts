@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { isAdmin } from "@/lib/auth";
 import { creerSessionCheckout } from "@/lib/stripe";
-import { envoyerEmailAcceptation } from "@/lib/email";
+import { envoyerEmailAcceptation, envoyerEmailRappelPaiement } from "@/lib/email";
 import { rangeToDays } from "@/lib/dates";
 
 export const runtime = "nodejs";
@@ -51,19 +51,6 @@ export async function POST(
   }
 
   const jours = rangeToDays(demande.dateArrivee, demande.dateDepart);
-  await db.$transaction([
-    ...jours.map(date => db.dateBloquee.create({
-      data: { appartementId: demande.appartementId, date, source: "DIRECT", demandeId: demande.id },
-    })),
-    db.demande.update({
-      where: { id: demande.id },
-      data: {
-        statut: "ACCEPTEE_ATTENTE_PAIEMENT",
-        stripeSessionId: session.id,
-        dateExpirationLien: expiresAt,
-      },
-    }),
-  ]);
 
   try {
     await envoyerEmailAcceptation(demande.emailClient, {
@@ -76,6 +63,37 @@ export async function POST(
       expirationLien: expiresAt,
     });
   } catch (e) { console.error("email accept failed", e); }
+
+  const rappelAt = new Date(expiresAt.getTime() - 6 * 60 * 60 * 1000); // 6h before expiration
+  let rappelEmailId: string | null = null;
+  try {
+    if (rappelAt.getTime() > Date.now() + 60_000) {
+      rappelEmailId = await envoyerEmailRappelPaiement(demande.emailClient, {
+        nomClient: demande.nomClient,
+        nomAppart: demande.appartement.nomFr,
+        lienPaiement: session.url!,
+        arrivee: demande.dateArrivee,
+        depart: demande.dateDepart,
+        montant: demande.montant,
+        expirationLien: expiresAt,
+      }, rappelAt);
+    }
+  } catch (e) { console.error("schedule rappel failed", e); }
+
+  await db.$transaction([
+    ...jours.map(date => db.dateBloquee.create({
+      data: { appartementId: demande.appartementId, date, source: "DIRECT", demandeId: demande.id },
+    })),
+    db.demande.update({
+      where: { id: demande.id },
+      data: {
+        statut: "ACCEPTEE_ATTENTE_PAIEMENT",
+        stripeSessionId: session.id,
+        dateExpirationLien: expiresAt,
+        rappelEmailId,
+      },
+    }),
+  ]);
 
   return NextResponse.json({ ok: true, url: session.url });
 }

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
 import { db } from "@/lib/db";
+import { envoyerEmailConfirmationPaiement, annulerEmailProgramme } from "@/lib/email";
 
 export const runtime = "nodejs";
 
@@ -18,10 +19,28 @@ export async function POST(req: NextRequest) {
     const session = event.data.object as any;
     const demandeId = session.metadata?.demandeId;
     if (demandeId) {
-      await db.demande.update({
+      const demande = await db.demande.findUnique({
         where: { id: demandeId },
-        data: { statut: "PAYEE_CONFIRMEE" },
+        include: { appartement: true },
       });
+      if (demande) {
+        if (demande.rappelEmailId) {
+          await annulerEmailProgramme(demande.rappelEmailId);
+        }
+        await db.demande.update({
+          where: { id: demandeId },
+          data: { statut: "PAYEE_CONFIRMEE" },
+        });
+        try {
+          await envoyerEmailConfirmationPaiement(demande.emailClient, {
+            nomClient: demande.nomClient,
+            nomAppart: demande.appartement.nomFr,
+            arrivee: demande.dateArrivee,
+            depart: demande.dateDepart,
+            montant: demande.montant,
+          });
+        } catch (e) { console.error("confirmation email failed", e); }
+      }
     }
   }
 
@@ -29,6 +48,10 @@ export async function POST(req: NextRequest) {
     const session = event.data.object as any;
     const demandeId = session.metadata?.demandeId;
     if (demandeId) {
+      const demande = await db.demande.findUnique({ where: { id: demandeId } });
+      if (demande?.rappelEmailId) {
+        await annulerEmailProgramme(demande.rappelEmailId);
+      }
       await db.$transaction([
         db.dateBloquee.deleteMany({ where: { demandeId } }),
         db.demande.update({
