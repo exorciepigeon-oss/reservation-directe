@@ -28,7 +28,9 @@
     "name": "Nom", "email": "Email", "phone": "Téléphone",
     "arrival": "Arrivée", "departure": "Départ",
     "people": "Nombre de personnes", "message": "Message",
-    "submit": "Envoyer"
+    "submit": "Envoyer",
+    "verifyNotice": "Vérifiez bien vos coordonnées avant d'envoyer : en cas d'acceptation, l'email de confirmation et le lien de paiement seront envoyés à l'adresse indiquée.",
+    "questionCta": "Une question ? Contactez-nous"
   },
   "confirmation": {
     "title": "Merci pour votre message",

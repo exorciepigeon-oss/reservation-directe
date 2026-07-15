@@ -28,7 +28,9 @@
     "name": "Name", "email": "Email", "phone": "Phone",
     "arrival": "Check-in", "departure": "Check-out",
     "people": "Number of guests", "message": "Message",
-    "submit": "Send"
+    "submit": "Send",
+    "verifyNotice": "Please double-check your details before sending: if accepted, the confirmation email and payment link will be sent to the address you provide.",
+    "questionCta": "A question? Contact us"
   },
   "confirmation": {
     "title": "Thank you for reaching out",

@@ -65,12 +65,21 @@ export default function RequestForm({
           </div>
         )}
         {error && <div className="text-red-700 text-sm">{error}</div>}
+        <p className="text-xs text-[var(--color-text-secondary)] italic leading-relaxed">
+          {t("verifyNotice")}
+        </p>
         <button
           disabled={loading}
           className="w-full bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--background)] py-3.5 tracking-caps text-xs transition duration-300 disabled:opacity-50 hover:scale-[1.01]"
         >
           {loading ? "..." : t("submit")}
         </button>
+        <a
+          href={`/${locale}/contact`}
+          className="block text-center w-full py-3 border border-[var(--color-border)] tracking-caps text-xs text-[var(--foreground)] hover:border-[var(--foreground)] transition"
+        >
+          {t("questionCta")}
+        </a>
       </form>
     </div>
   );
