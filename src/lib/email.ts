@@ -56,7 +56,7 @@ export async function envoyerEmailAcceptation(dest: string, opts: {
       <p>Votre demande est acceptée pour <strong>${escapeHtml(opts.nomAppart)}</strong> du ${opts.arrivee.toISOString().slice(0,10)} au ${opts.depart.toISOString().slice(0,10)}.</p>
       <p>Montant : <strong>${(opts.montant/100).toFixed(2)} €</strong></p>
       <p><a href="${escapeHtml(opts.lienPaiement)}">Payer en ligne</a></p>
-      <p>Ce lien expire le ${opts.expirationLien.toISOString().slice(0,10)}.</p>
+      <p><strong>Vous avez 24 h pour finaliser le paiement.</strong> Passé ce délai, le lien expirera automatiquement (le ${opts.expirationLien.toISOString().slice(0,10)} à ${opts.expirationLien.toISOString().slice(11,16)} UTC) et les dates seront à nouveau proposées à la réservation — nous ne pouvons pas les bloquer indéfiniment.</p>
     `,
   });
 }
