@@ -17,6 +17,10 @@ export default async function Confirmation({
       </h1>
       <div className="editorial-rule mt-10 mb-8" />
       <p className="text-[var(--color-text-secondary)] leading-relaxed">{t("body")}</p>
+      <div className="mt-8 mx-auto max-w-md border border-[var(--color-border)] bg-[var(--color-warm-hover)] p-5 text-left">
+        <p className="tracking-caps-wide text-xs text-[var(--color-text-secondary)] mb-2">{t("spamLabel")}</p>
+        <p className="text-sm text-[var(--foreground)] leading-relaxed">{t("spamNotice")}</p>
+      </div>
       <p className="mt-10 text-sm text-[var(--color-text-secondary)]">{t("browse")}</p>
       <Link
         href={`/${locale}`}

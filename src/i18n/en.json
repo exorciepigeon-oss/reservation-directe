@@ -35,6 +35,8 @@
   "confirmation": {
     "title": "Thank you for reaching out",
     "body": "We'll get back to you very soon · usually within a few hours.",
+    "spamLabel": "Important",
+    "spamNotice": "Please check your spam / junk folder: our confirmation email and payment link may end up there. Mark us as \"Not spam\" to receive future emails directly in your inbox.",
     "browse": "In the meantime, browse our other apartments",
     "browseCta": "View apartments"
   },

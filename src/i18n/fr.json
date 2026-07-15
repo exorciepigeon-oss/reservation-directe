@@ -35,6 +35,8 @@
   "confirmation": {
     "title": "Merci pour votre message",
     "body": "Nous revenons vers vous très rapidement, souvent dans les prochaines heures.",
+    "spamLabel": "Important",
+    "spamNotice": "Pensez à vérifier vos spams / courriers indésirables : notre email de confirmation et le lien de paiement peuvent y arriver. Marquez-nous comme « Pas spam » pour recevoir les suivants directement dans votre boîte de réception.",
     "browse": "En attendant, découvrez nos autres appartements",
     "browseCta": "Voir les appartements"
   },
