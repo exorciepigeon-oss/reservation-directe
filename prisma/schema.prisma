@@ -63,6 +63,17 @@ enum SourceBlocage {
   MANUEL
 }
 
+model SiteConfig {
+  id             String   @id @default("singleton")
+  noteMoyenne    Float    @default(4.96)
+  nbSejours      Int      @default(116)
+  nbNuits        Int      @default(222)
+  nbCommentaires Int      @default(165)
+  superhote      Boolean  @default(true)
+  economieMax    Int      @default(20)
+  miseAJour      DateTime @updatedAt
+}
+
 model DateBloquee {
   id            String        @id @default(cuid())
   appartement   Appartement   @relation(fields: [appartementId], references: [id])

@@ -27,6 +27,7 @@ export default async function AdminCalendrier() {
         <h1 className="font-serif text-3xl tracking-tight text-[var(--foreground)]">Calendrier — 6 prochains mois</h1>
         <div className="flex gap-4">
           <a href="/admin/blocage" className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--foreground)] hover:underline underline-offset-4 transition">Blocage manuel</a>
+          <a href="/admin/parametres" className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--foreground)] hover:underline underline-offset-4 transition">Paramètres</a>
           <a href="/admin" className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--foreground)] hover:underline underline-offset-4 transition">← Retour</a>
         </div>
       </div>

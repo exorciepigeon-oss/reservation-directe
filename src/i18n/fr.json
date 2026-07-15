@@ -45,6 +45,18 @@
     "quote": "Bienvenue chez nous. Faites comme à la maison — le temps d'un séjour, c'est un peu la vôtre.",
     "attribution": "— La maison"
   },
+  "social": {
+    "sectionLabel": "Notre réputation",
+    "sectionNumber": "N° 02",
+    "superhoteTitle": "Hôte de confiance",
+    "superhoteSubtitle": "Statut premium",
+    "ratingLabel": "Sur 5 · Moyenne des avis",
+    "sejoursLabel": "Séjours accueillis",
+    "sejoursSuffix": "nuits",
+    "commentsLabel": "Avis clients",
+    "priceAdvantageBefore": "Réserver ici, c'est jusqu'à",
+    "priceAdvantageAfter": "de moins qu'ailleurs."
+  },
   "contact": {
     "label": "Contact",
     "title": "Écrivez-nous",

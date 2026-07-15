@@ -76,6 +76,7 @@ export default async function AdminHome() {
         <div className="flex gap-4">
           <a href="/admin/calendrier" className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--foreground)] hover:underline underline-offset-4 transition">Voir calendrier</a>
           <a href="/admin/blocage" className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--foreground)] hover:underline underline-offset-4 transition">Blocage manuel</a>
+          <a href="/admin/parametres" className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--foreground)] hover:underline underline-offset-4 transition">Paramètres</a>
         </div>
       </div>
       <div className="editorial-rule mb-8" />

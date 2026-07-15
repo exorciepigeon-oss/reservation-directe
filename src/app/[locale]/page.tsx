@@ -1,5 +1,6 @@
 import { db } from "@/lib/db";
 import ApartmentCard from "@/components/ApartmentCard";
+import StarRating from "@/components/StarRating";
 import { getTranslations } from "next-intl/server";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +16,13 @@ export default async function Home({
   const tP = await getTranslations({ locale, namespace: "pillars" });
   const tM = await getTranslations({ locale, namespace: "meta" });
   const tMan = await getTranslations({ locale, namespace: "manifesto" });
+  const tS = await getTranslations({ locale, namespace: "social" });
   const apparts = await db.appartement.findMany({ orderBy: { creeLe: "asc" } });
+  const config = await db.siteConfig.upsert({
+    where: { id: "singleton" },
+    update: {},
+    create: { id: "singleton" },
+  });
 
   const isFr = locale === "fr";
   const businessDescription = isFr
@@ -83,6 +90,67 @@ export default async function Home({
             </p>
           </div>
         </div>
+      </section>
+
+      {/* SECTION 2 — SOCIAL PROOF */}
+      <section className="py-16 md:py-20">
+        <div className="editorial-rule" />
+        <div className="flex items-baseline justify-between mt-10">
+          <p className="section-number">{tS("sectionNumber")}</p>
+          <p className="tracking-caps-wide text-[var(--color-text-secondary)]">
+            {tS("sectionLabel")}
+          </p>
+        </div>
+        <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-6">
+          {config.superhote && (
+            <div>
+              <h3 className="font-serif text-lg md:text-xl text-[var(--foreground)]">
+                {tS("superhoteTitle")}
+              </h3>
+              <p className="mt-2 text-xs tracking-caps text-[var(--color-text-secondary)]">
+                {tS("superhoteSubtitle")}
+              </p>
+            </div>
+          )}
+          <div>
+            <p className="display-2 text-4xl md:text-5xl text-[var(--foreground)]">
+              {config.noteMoyenne.toFixed(2)}
+            </p>
+            <div className="mt-3">
+              <StarRating rating={config.noteMoyenne} size={18} />
+            </div>
+            <p className="mt-3 text-xs tracking-caps text-[var(--color-text-secondary)]">
+              {tS("ratingLabel")}
+            </p>
+          </div>
+          <div>
+            <p className="display-2 text-4xl md:text-5xl text-[var(--foreground)]">
+              {config.nbSejours}
+              <span className="text-base md:text-lg font-sans text-[var(--color-text-secondary)]">
+                {" "}· {config.nbNuits} {tS("sejoursSuffix")}
+              </span>
+            </p>
+            <p className="mt-3 text-xs tracking-caps text-[var(--color-text-secondary)]">
+              {tS("sejoursLabel")}
+            </p>
+          </div>
+          <div>
+            <p className="display-2 text-4xl md:text-5xl text-[var(--foreground)]">
+              {config.nbCommentaires}
+            </p>
+            <p className="mt-3 text-xs tracking-caps text-[var(--color-text-secondary)]">
+              {tS("commentsLabel")}
+            </p>
+          </div>
+        </div>
+        <div className="mt-10">
+          <p className="inline-block text-sm text-[var(--foreground)] bg-[var(--color-border)]/40 rounded-full px-4 py-2">
+            {tS("priceAdvantageBefore")}{" "}
+            <strong className="font-semibold">{config.economieMax}%</strong>{" "}
+            {tS("priceAdvantageAfter")}
+          </p>
+        </div>
+        <div className="editorial-rule mt-10" />
       </section>
 
       {/* SECTION 3 — APARTMENTS INDEX */}

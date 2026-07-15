@@ -45,6 +45,18 @@
     "quote": "Welcome. Make yourself at home — for the length of your stay, it's a little bit yours.",
     "attribution": "— The house"
   },
+  "social": {
+    "sectionLabel": "Our reputation",
+    "sectionNumber": "N° 02",
+    "superhoteTitle": "Trusted host",
+    "superhoteSubtitle": "Premium status",
+    "ratingLabel": "Out of 5 · Average rating",
+    "sejoursLabel": "Stays welcomed",
+    "sejoursSuffix": "nights",
+    "commentsLabel": "Guest reviews",
+    "priceAdvantageBefore": "Booking direct saves you up to",
+    "priceAdvantageAfter": "off elsewhere."
+  },
   "contact": {
     "label": "Contact",
     "title": "Get in touch",
