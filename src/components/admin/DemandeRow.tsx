@@ -7,6 +7,9 @@ type Props = {
     id: string;
     nomClient: string;
     emailClient: string;
+    telephoneClient?: string | null;
+    nbPersonnes?: number;
+    message?: string | null;
     dateArrivee: string;
     dateDepart: string;
     montant: number;
@@ -14,6 +17,7 @@ type Props = {
     appartementNom: string;
   };
   showCountdown?: boolean;
+  allowDelete?: boolean;
 };
 
 const statutLabel: Record<string, string> = {
@@ -62,9 +66,10 @@ const countdownClass: Record<string, string> = {
   past: "bg-[#EFEDE7] dark:bg-white/5 text-[var(--color-text-secondary)]",
 };
 
-export default function DemandeRow({ demande, showCountdown }: Props) {
+export default function DemandeRow({ demande, showCountdown, allowDelete }: Props) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
 
   async function action(kind: "accepter" | "refuser" | "annuler") {
     const confirmMsg =
@@ -84,10 +89,25 @@ export default function DemandeRow({ demande, showCountdown }: Props) {
     router.refresh();
   }
 
+  async function supprimer() {
+    if (!confirm("Supprimer définitivement cette réservation de l'historique ?")) return;
+    setBusy(true);
+    const r = await fetch(`/api/demandes/${demande.id}`, { method: "DELETE" });
+    setBusy(false);
+    if (!r.ok) {
+      let msg = "erreur";
+      try { const j = await r.json(); msg = j.error ?? msg; } catch {}
+      alert(msg);
+      return;
+    }
+    router.refresh();
+  }
+
   const countdown = showCountdown ? computeCountdown(demande.dateArrivee, demande.dateDepart) : null;
   const annulee = demande.statut === "ANNULEE";
 
   return (
+    <>
     <tr className="border-b border-[var(--color-border)]">
       <td className="p-3 text-[var(--foreground)]">{demande.appartementNom}</td>
       <td className="p-3 text-[var(--foreground)]">
@@ -133,11 +153,51 @@ export default function DemandeRow({ demande, showCountdown }: Props) {
               Ouvrir lien paiement
             </button>
           )}
-          {["EN_ATTENTE", "ACCEPTEE_ATTENTE_PAIEMENT", "PAYEE_CONFIRMEE"].includes(demande.statut) && (
+          {["ACCEPTEE_ATTENTE_PAIEMENT", "PAYEE_CONFIRMEE"].includes(demande.statut) && (
             <button disabled={busy} onClick={() => action("annuler")} className="px-3 py-1.5 border border-[var(--color-border)] text-red-700 hover:border-red-700 transition">Annuler</button>
+          )}
+          <button
+            type="button"
+            onClick={() => setShowDetails(v => !v)}
+            className="px-3 py-1.5 border border-[var(--color-border)] hover:border-[var(--foreground)] transition"
+          >
+            {showDetails ? "Masquer" : "Détails"}
+          </button>
+          {allowDelete && (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={supprimer}
+              aria-label="Supprimer"
+              className="px-3 py-1.5 border border-[var(--color-border)] text-red-700 hover:border-red-700 transition"
+              title="Supprimer de l'historique"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            </button>
           )}
         </div>
       </td>
     </tr>
+    {showDetails && (
+      <tr className="border-b border-[var(--color-border)] bg-[var(--color-warm-hover)]">
+        <td colSpan={6} className="p-4 text-sm text-[var(--foreground)]">
+          <div className="grid md:grid-cols-3 gap-4">
+            <div>
+              <p className="tracking-caps text-xs text-[var(--color-text-secondary)] mb-1">Téléphone</p>
+              <p>{demande.telephoneClient || <span className="text-[var(--color-text-secondary)]">—</span>}</p>
+            </div>
+            <div>
+              <p className="tracking-caps text-xs text-[var(--color-text-secondary)] mb-1">Nombre de personnes</p>
+              <p>{demande.nbPersonnes ?? <span className="text-[var(--color-text-secondary)]">—</span>}</p>
+            </div>
+            <div>
+              <p className="tracking-caps text-xs text-[var(--color-text-secondary)] mb-1">Message</p>
+              <p className="whitespace-pre-wrap">{demande.message || <span className="text-[var(--color-text-secondary)]">—</span>}</p>
+            </div>
+          </div>
+        </td>
+      </tr>
+    )}
+    </>
   );
 }

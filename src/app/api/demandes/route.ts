@@ -11,7 +11,7 @@ const schema = z.object({
   appartementId: z.string(),
   nomClient: z.string().min(1),
   emailClient: z.string().email(),
-  telephoneClient: z.string().optional(),
+  telephoneClient: z.string().min(1),
   dateArrivee: z.string(),
   dateDepart: z.string(),
   nbPersonnes: z.number().int().min(1).max(20),

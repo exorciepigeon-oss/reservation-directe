@@ -10,6 +10,9 @@ function toRowProps(d: any) {
     id: d.id,
     nomClient: d.nomClient,
     emailClient: d.emailClient,
+    telephoneClient: d.telephoneClient,
+    nbPersonnes: d.nbPersonnes,
+    message: d.message,
     dateArrivee: d.dateArrivee.toISOString().slice(0, 10),
     dateDepart: d.dateDepart.toISOString().slice(0, 10),
     montant: d.montant,
@@ -18,7 +21,7 @@ function toRowProps(d: any) {
   };
 }
 
-function Table({ demandes, showCountdown }: { demandes: any[]; showCountdown?: boolean }) {
+function Table({ demandes, showCountdown, allowDelete }: { demandes: any[]; showCountdown?: boolean; allowDelete?: boolean }) {
   return (
     <table className="w-full border-collapse">
       <thead className="text-left text-xs tracking-caps text-[var(--color-text-secondary)]">
@@ -33,7 +36,7 @@ function Table({ demandes, showCountdown }: { demandes: any[]; showCountdown?: b
       </thead>
       <tbody>
         {demandes.map(d => (
-          <DemandeRow key={d.id} demande={toRowProps(d)} showCountdown={showCountdown} />
+          <DemandeRow key={d.id} demande={toRowProps(d)} showCountdown={showCountdown} allowDelete={allowDelete} />
         ))}
       </tbody>
     </table>
@@ -102,7 +105,7 @@ export default async function AdminHome() {
         </p>
       </div>
       {historique.length > 0 ? (
-        <Table demandes={historique} />
+        <Table demandes={historique} allowDelete />
       ) : (
         <p className="text-sm text-[var(--color-text-secondary)]">Aucun historique.</p>
       )}

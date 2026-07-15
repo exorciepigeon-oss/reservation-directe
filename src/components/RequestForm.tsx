@@ -27,7 +27,7 @@ export default function RequestForm({
         appartementId,
         nomClient: fd.get("nomClient"),
         emailClient: fd.get("emailClient"),
-        telephoneClient: fd.get("telephoneClient") || undefined,
+        telephoneClient: fd.get("telephoneClient"),
         dateArrivee: dates.a.toISOString().slice(0, 10),
         dateDepart: dates.d.toISOString().slice(0, 10),
         nbPersonnes: Number(fd.get("nbPersonnes")),
@@ -55,8 +55,8 @@ export default function RequestForm({
       <form onSubmit={submit} className="mt-6 space-y-4">
         <input name="nomClient" placeholder={t("name")} required className={inputClass} />
         <input name="emailClient" type="email" placeholder={t("email")} required className={inputClass} />
-        <input name="telephoneClient" placeholder={t("phone")} className={inputClass} />
-        <input name="nbPersonnes" type="number" min={1} max={20} defaultValue={2} placeholder={t("people")} required className={inputClass} />
+        <input name="telephoneClient" type="tel" placeholder={t("phone")} required className={inputClass} />
+        <input name="nbPersonnes" type="number" min={1} max={20} placeholder={t("people")} required className={inputClass} />
         <textarea name="message" placeholder={t("message")} className={inputClass} rows={3} />
         {dates && (
           <div className="text-sm text-[var(--color-text-secondary)] py-3 border-t border-[var(--color-border)]">
