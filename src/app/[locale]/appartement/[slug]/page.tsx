@@ -123,7 +123,7 @@ export default async function AppartPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="sticky top-[73px] md:top-[89px] z-40 bg-[var(--background)]/95 backdrop-blur -mx-6 md:-mx-10 px-6 md:px-10 py-4 flex items-center justify-between gap-4">
+      <div className="sticky top-[96px] md:top-[104px] z-40 bg-[var(--background)] -mx-6 md:-mx-10 px-6 md:px-10 py-4 flex items-center justify-between gap-4 border-b border-[var(--color-border)]">
         <span className="tracking-caps-wide text-[var(--color-text-secondary)] flex-1 min-w-0">
           N° {String(numero).padStart(2, "0")} · {locale === "fr" ? "Appartement" : "Apartment"} {numero} · Emmerin
         </span>
