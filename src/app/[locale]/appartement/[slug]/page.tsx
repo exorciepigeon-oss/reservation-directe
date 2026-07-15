@@ -123,14 +123,20 @@ export default async function AppartPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="sticky top-[73px] md:top-[89px] z-40 bg-[var(--background)]/95 backdrop-blur -mx-6 md:-mx-10 px-6 md:px-10 py-4 flex items-center justify-between">
-        <span className="tracking-caps-wide text-[var(--color-text-secondary)]">
+      <div className="sticky top-[73px] md:top-[89px] z-40 bg-[var(--background)]/95 backdrop-blur -mx-6 md:-mx-10 px-6 md:px-10 py-4 flex items-center justify-between gap-4">
+        <span className="tracking-caps-wide text-[var(--color-text-secondary)] shrink-0">
           N° {String(numero).padStart(2, "0")} · {locale === "fr" ? "Appartement" : "Apartment"} {numero} · Emmerin
         </span>
-        <span className="tracking-caps-wide text-[var(--foreground)]">
-          {(appart.prixParNuit / 100).toFixed(0)} {tA("priceNight")}
-          <span className="text-[var(--color-text-secondary)]"> · {tA("weekend")} {(appart.prixWeekend / 100).toFixed(0)} {tA("priceNight")}</span>
-        </span>
+        <div className="tracking-caps-wide text-[var(--foreground)] text-right leading-tight">
+          <div>
+            <span className="text-[var(--color-text-secondary)] mr-2">{tA("weekDiscount")}</span>
+            {(appart.prixParNuit / 100).toFixed(0)}&nbsp;{tA("priceNight")}
+          </div>
+          <div className="mt-0.5">
+            <span className="text-[var(--color-text-secondary)] mr-2">{tA("weekend")}</span>
+            {(appart.prixWeekend / 100).toFixed(0)}&nbsp;{tA("priceNight")}
+          </div>
+        </div>
       </div>
       <div className="editorial-rule -mx-6 md:-mx-10" />
 
