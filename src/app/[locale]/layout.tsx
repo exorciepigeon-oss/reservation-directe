@@ -14,8 +14,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const isFr = locale === "fr";
-  const title = "Reflet des Sens — Location de logement à Emmerin";
-  const titleEn = "Reflet des Sens — Apartment rentals in Emmerin";
+  const title = "Reflet des Sens · Location de logement à Emmerin";
+  const titleEn = "Reflet des Sens · Apartment rentals in Emmerin";
   const desc = "Deux appartements design à Emmerin, près de Lille. Spa, jacuzzi, sauna privatifs. Sans intermédiaire.";
   const descEn = "Two design apartments in Emmerin, near Lille. Private spa, jacuzzi, sauna. No middlemen.";
   const url = `https://www.refletdessens.com/${locale}`;
@@ -157,7 +157,7 @@ export default async function LocaleLayout({
             </div>
             <div className="border-t border-[var(--color-border)]">
               <p className="max-w-[1200px] mx-auto px-6 md:px-10 py-6 text-xs tracking-caps-wide text-[var(--color-text-secondary)] md:text-right">
-                Reflet des Sens — {tF("rights")}
+                Reflet des Sens · {tF("rights")}
               </p>
             </div>
           </footer>

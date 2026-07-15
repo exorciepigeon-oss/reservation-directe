@@ -204,17 +204,7 @@ export default async function Home({
         </div>
       </section>
 
-      {/* SECTION 5 — MANIFESTO */}
-      <section className="py-24 md:py-32 max-w-4xl mx-auto text-center">
-        <p className="pull-quote text-4xl md:text-6xl text-[var(--foreground)]">
-          {tMan("quote")}
-        </p>
-        <p className="tracking-caps-wide text-[var(--color-text-secondary)] mt-6">
-          {tMan("attribution")}
-        </p>
-      </section>
-
-      {/* SECTION 6 — LOCATION MAP */}
+      {/* SECTION 5 — LOCATION MAP */}
       <section className="py-16 md:py-24 border-t border-[var(--color-border)]">
         <div className="max-w-3xl mx-auto text-center px-6">
           <FranceMap />
@@ -230,6 +220,16 @@ export default async function Home({
             {tMap("openMaps")}
           </a>
         </div>
+      </section>
+
+      {/* SECTION 6 — MANIFESTO */}
+      <section className="py-24 md:py-32 max-w-4xl mx-auto text-center">
+        <p className="pull-quote text-4xl md:text-6xl text-[var(--foreground)]">
+          {tMan("quote")}
+        </p>
+        <p className="tracking-caps-wide text-[var(--color-text-secondary)] mt-6">
+          {tMan("attribution")}
+        </p>
       </section>
     </div>
   );

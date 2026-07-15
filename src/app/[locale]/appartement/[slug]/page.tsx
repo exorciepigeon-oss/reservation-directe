@@ -23,7 +23,7 @@ export async function generateMetadata({
     : undefined;
   const url = `https://www.refletdessens.com/${locale}/appartement/${slug}`;
   return {
-    title: `${name} — Reflet des Sens`,
+    title: `${name} · Reflet des Sens`,
     description: desc,
     openGraph: {
       title: name,

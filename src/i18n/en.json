@@ -1,11 +1,11 @@
 {
-  "home": { "title": "Welcome", "subtitle": "Places made for you to feel at home — no middlemen.", "locationLine": "Two apartments, one address — Emmerin, a few minutes from Lille." },
+  "home": { "title": "Welcome", "subtitle": "Places made for you to feel at home · no middlemen.", "locationLine": "Two apartments, one address · Emmerin, a few minutes from Lille." },
   "editorial": { "line": "Every stay begins with a conversation." },
   "pillars": {
     "title": "Why book here",
     "commission": { "title": "The right price", "body": "No third-party fees, you save up to 20 %." },
     "human": { "title": "A real contact", "body": "Your messages come straight to us. We reply quickly, and personally." },
-    "flexibility": { "title": "On your terms", "body": "Late arrival, long stay, practical questions — let's talk." }
+    "flexibility": { "title": "On your terms", "body": "Late arrival, long stay, practical questions · let's talk." }
   },
   "footer": {
     "tagline": "Rentals in Emmerin, no middlemen.",
@@ -32,7 +32,7 @@
   },
   "confirmation": {
     "title": "Thank you for reaching out",
-    "body": "We'll get back to you very soon — usually within a few hours.",
+    "body": "We'll get back to you very soon · usually within a few hours.",
     "browse": "In the meantime, browse our other apartments",
     "browseCta": "View apartments"
   },
@@ -42,7 +42,7 @@
     "whyLabel": "Why here"
   },
   "manifesto": {
-    "quote": "Welcome. Make yourself at home — for the length of your stay, it's a little bit yours.",
+    "quote": "Welcome. Make yourself at home · for the length of your stay, it's a little bit yours.",
     "attribution": "— The house"
   },
   "map": {
@@ -64,13 +64,13 @@
   "contact": {
     "label": "Contact",
     "title": "Get in touch",
-    "subtitle": "A question, a specific request — we usually reply within the day.",
+    "subtitle": "A question, a specific request · we usually reply within the day.",
     "name": "Name",
     "email": "Email",
     "message": "Your message",
     "submit": "Send",
     "successTitle": "Message sent",
-    "successBody": "Thanks — we'll get back to you soon.",
+    "successBody": "Thanks · we'll get back to you soon.",
     "error": "Something went wrong"
   }
 }

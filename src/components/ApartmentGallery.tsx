@@ -51,7 +51,7 @@ export default function ApartmentGallery({ photos, videoUrl, nom, locale }: Prop
         >
           <img
             src={hero}
-            alt={`Photo — ${nom}`}
+            alt={`Photo · ${nom}`}
             className="w-full h-full object-cover"
             loading="eager"
           />
@@ -68,7 +68,7 @@ export default function ApartmentGallery({ photos, videoUrl, nom, locale }: Prop
             >
               <img
                 src={url}
-                alt={`Photo — ${nom}`}
+                alt={`Photo · ${nom}`}
                 className="w-full h-full object-cover"
                 loading="lazy"
               />

@@ -1,11 +1,11 @@
 {
-  "home": { "title": "Bienvenue", "subtitle": "Des lieux pensés pour vous sentir chez vous, sans intermédiaire.", "locationLine": "Deux appartements, une adresse — Emmerin, à quelques minutes de Lille." },
+  "home": { "title": "Bienvenue", "subtitle": "Des lieux pensés pour vous sentir chez vous, sans intermédiaire.", "locationLine": "Deux appartements, une adresse · Emmerin, à quelques minutes de Lille." },
   "editorial": { "line": "Chaque séjour commence par une conversation." },
   "pillars": {
     "title": "Pourquoi réserver ici",
     "commission": { "title": "Le vrai prix", "body": "Sans commission d'intermédiaire, vous économisez jusqu'à 20 %." },
     "human": { "title": "Un vrai contact", "body": "Vos messages arrivent directement chez nous. Nous répondons vite, et personnellement." },
-    "flexibility": { "title": "Sur mesure", "body": "Arrivée tardive, séjour long, questions pratiques — parlons-en." }
+    "flexibility": { "title": "Sur mesure", "body": "Arrivée tardive, séjour long, questions pratiques · parlons-en." }
   },
   "footer": {
     "tagline": "Location à Emmerin, sans intermédiaire.",
@@ -42,7 +42,7 @@
     "whyLabel": "Pourquoi ici"
   },
   "manifesto": {
-    "quote": "Bienvenue chez nous. Faites comme à la maison — le temps d'un séjour, c'est un peu la vôtre.",
+    "quote": "Bienvenue chez nous. Faites comme à la maison · le temps d'un séjour, c'est un peu la vôtre.",
     "attribution": "— La maison"
   },
   "map": {
@@ -64,13 +64,13 @@
   "contact": {
     "label": "Contact",
     "title": "Écrivez-nous",
-    "subtitle": "Une question, une demande spécifique — nous répondons en général dans la journée.",
+    "subtitle": "Une question, une demande spécifique · nous répondons en général dans la journée.",
     "name": "Nom",
     "email": "Email",
     "message": "Votre message",
     "submit": "Envoyer",
     "successTitle": "Message envoyé",
-    "successBody": "Merci — nous vous recontactons rapidement.",
+    "successBody": "Merci · nous vous recontactons rapidement.",
     "error": "Une erreur est survenue"
   }
 }

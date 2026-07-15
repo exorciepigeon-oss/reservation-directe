@@ -19,7 +19,7 @@ type Props = {
 const statutLabel: Record<string, string> = {
   EN_ATTENTE: "En attente",
   REFUSEE: "Refusée",
-  ACCEPTEE_ATTENTE_PAIEMENT: "Acceptée — attente paiement",
+  ACCEPTEE_ATTENTE_PAIEMENT: "Acceptée · attente paiement",
   PAYEE_CONFIRMEE: "Payée",
   EXPIREE: "Expirée",
   ANNULEE: "Annulée",
