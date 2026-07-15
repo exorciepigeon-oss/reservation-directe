@@ -18,6 +18,7 @@
   },
   "apartment": {
     "book": "Faire une demande", "priceNight": "€/nuit", "amenities": "Équipements",
+    "priceFrom": "À partir de", "weekend": "Weekend", "weekDiscount": "Semaine", "monthDiscount": "Mois",
     "guests": "voyageurs", "bedrooms": "chambres", "rating": "Note",
     "guestsDefault": "4 voyageurs", "bedroomsDefault": "2 chambres", "ratingDefault": "★ 4.9",
     "hostTitle": "À propos de l'hôte", "hostName": "Nicolas et Tiffany",
@@ -30,7 +31,9 @@
     "people": "Nombre de personnes", "message": "Message",
     "submit": "Envoyer",
     "verifyNotice": "Vérifiez bien vos coordonnées avant d'envoyer : en cas d'acceptation, l'email de confirmation et le lien de paiement seront envoyés à l'adresse indiquée.",
-    "questionCta": "Une question ? Contactez-nous"
+    "questionCta": "Une question ? Contactez-nous",
+    "subtotal": "Sous-total", "discount": "Remise", "total": "Total", "nights": "nuits", "night": "nuit",
+    "weekDiscount": "semaine", "monthDiscount": "mois", "lastMinute": "Dernière minute"
   },
   "confirmation": {
     "title": "Merci pour votre message",

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { contientDateBloquee, nuitsEntre } from "@/lib/dates";
+import { contientDateBloquee } from "@/lib/dates";
+import { calculerPrix } from "@/lib/pricing";
 import { z } from "zod";
 import { envoyerEmailAdminNouvelleDemande } from "@/lib/email";
 import { isRateLimited, getClientIp } from "@/lib/rate-limit";
@@ -52,8 +53,16 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "dates non disponibles" }, { status: 409 });
   }
 
-  const nuits = nuitsEntre(arrivee, depart);
-  const montant = nuits * appart.prixParNuit;
+  const prix = calculerPrix(
+    arrivee,
+    depart,
+    appart.prixParNuit,
+    appart.prixWeekend,
+    appart.remiseSemaine,
+    appart.remiseMois,
+    appart.remiseDerniereMinute
+  );
+  const montant = prix.total;
 
   const demande = await db.demande.create({
     data: {

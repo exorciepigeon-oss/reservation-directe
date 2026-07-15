@@ -9,12 +9,13 @@ type Props = {
   locale: string;
   labelBook: string;
   suffixPrix: string;
+  prefixPrix?: string;
   numero?: number;
   layout?: "left" | "right";
 };
 
 export default function ApartmentCard({
-  slug, nom, descriptionCourte, photo, prixParNuit, locale, labelBook, suffixPrix,
+  slug, nom, descriptionCourte, photo, prixParNuit, locale, labelBook, suffixPrix, prefixPrix,
   numero = 1, layout = "left",
 }: Props) {
   return (
@@ -45,7 +46,7 @@ export default function ApartmentCard({
             </p>
             <div className="mt-4 flex justify-between items-center">
               <span className="text-[var(--foreground)]">
-                {(prixParNuit / 100).toFixed(2)} {suffixPrix}
+                {prefixPrix ? `${prefixPrix} ` : ""}{(prixParNuit / 100).toFixed(2)} {suffixPrix}
               </span>
               <span className="tracking-caps-wide text-[var(--foreground)] link-underline inline-flex items-center gap-1">
                 {labelBook}

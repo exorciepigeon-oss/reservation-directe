@@ -170,6 +170,7 @@ export default async function Home({
               locale={locale}
               labelBook={tA("book")}
               suffixPrix={tA("priceNight")}
+              prefixPrix={tA("priceFrom")}
               numero={i + 1}
               layout={i % 2 === 0 ? "left" : "right"}
             />

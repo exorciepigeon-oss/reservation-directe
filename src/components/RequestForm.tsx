@@ -3,11 +3,13 @@ import AvailabilityCalendar from "./AvailabilityCalendar";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
+import { calculerPrix } from "@/lib/pricing";
 
 export default function RequestForm({
-  slug, appartementId, prixParNuit, locale,
+  slug, appartementId, prixParNuit, prixWeekend, remiseSemaine, remiseMois, remiseDerniereMinute, locale,
 }: {
-  slug: string; appartementId: string; prixParNuit: number; locale: string;
+  slug: string; appartementId: string; prixParNuit: number; prixWeekend: number;
+  remiseSemaine: number; remiseMois: number; remiseDerniereMinute: number; locale: string;
 }) {
   const t = useTranslations("form");
   const router = useRouter();
@@ -43,8 +45,9 @@ export default function RequestForm({
     router.push(`/${locale}/confirmation`);
   }
 
-  const nuits = dates ? Math.ceil((dates.d.getTime() - dates.a.getTime()) / 86400000) : 0;
-  const total = nuits * prixParNuit;
+  const prix = dates
+    ? calculerPrix(dates.a, dates.d, prixParNuit, prixWeekend, remiseSemaine, remiseMois, remiseDerniereMinute)
+    : null;
 
   const inputClass =
     "w-full bg-transparent border-0 border-b border-[var(--color-border)] py-3 text-[var(--foreground)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:border-[var(--foreground)] transition";
@@ -58,10 +61,40 @@ export default function RequestForm({
         <input name="telephoneClient" type="tel" placeholder={t("phone")} required className={inputClass} />
         <input name="nbPersonnes" type="number" min={1} max={20} placeholder={t("people")} required className={inputClass} />
         <textarea name="message" placeholder={t("message")} className={inputClass} rows={3} />
-        {dates && (
-          <div className="text-sm text-[var(--color-text-secondary)] py-3 border-t border-[var(--color-border)]">
-            <span className="tracking-caps text-xs">{nuits} × {(prixParNuit / 100).toFixed(2)} €</span>
-            <span className="float-right text-[var(--foreground)]">{(total / 100).toFixed(2)} €</span>
+        {dates && prix && (
+          <div className="text-sm py-3 border-t border-[var(--color-border)] space-y-1.5">
+            {prix.nuitsBase > 0 && (
+              <div className="flex justify-between text-[var(--color-text-secondary)]">
+                <span className="tracking-caps text-xs">
+                  {prix.nuitsBase} × {(prixParNuit / 100).toFixed(2)} €
+                </span>
+                <span>{(prix.nuitsBase * prixParNuit / 100).toFixed(2)} €</span>
+              </div>
+            )}
+            {prix.nuitsWeekend > 0 && (
+              <div className="flex justify-between text-[var(--color-text-secondary)]">
+                <span className="tracking-caps text-xs">
+                  {prix.nuitsWeekend} × {(prixWeekend / 100).toFixed(2)} €
+                </span>
+                <span>{(prix.nuitsWeekend * prixWeekend / 100).toFixed(2)} €</span>
+              </div>
+            )}
+            {prix.remiseDureePct > 0 && (
+              <div className="flex justify-between text-[var(--color-text-secondary)]">
+                <span className="tracking-caps text-xs">{t("discount")} {prix.remiseDureePct}% ({prix.nuits >= 28 ? t("monthDiscount") : t("weekDiscount")})</span>
+                <span>−{(prix.remiseDureeMontant / 100).toFixed(2)} €</span>
+              </div>
+            )}
+            {prix.remiseDerniereMinutePct > 0 && (
+              <div className="flex justify-between text-[var(--color-text-secondary)]">
+                <span className="tracking-caps text-xs">{t("lastMinute")} −{prix.remiseDerniereMinutePct}%</span>
+                <span>−{(prix.remiseDerniereMinuteMontant / 100).toFixed(2)} €</span>
+              </div>
+            )}
+            <div className="flex justify-between pt-1.5 mt-1.5 border-t border-[var(--color-border)] text-[var(--foreground)]">
+              <span className="tracking-caps text-xs">{t("total")}</span>
+              <span>{(prix.total / 100).toFixed(2)} €</span>
+            </div>
           </div>
         )}
         {error && <div className="text-red-700 text-sm">{error}</div>}

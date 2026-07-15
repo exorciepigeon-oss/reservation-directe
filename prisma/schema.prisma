@@ -19,6 +19,10 @@ model Appartement {
   photos        String[]
   videoUrl      String?
   prixParNuit   Int
+  prixWeekend   Int            @default(22400)
+  remiseSemaine Int            @default(20)
+  remiseMois    Int            @default(30)
+  remiseDerniereMinute Int     @default(5)
   icalAirbnb    String?
   icalBooking   String?
   demandes      Demande[]
