@@ -18,6 +18,10 @@ export default async function AdminBlocage() {
         where: { date: { gte: now, lte: dans6mois } },
         orderBy: { date: "asc" },
       },
+      debloqueOverrides: {
+        where: { date: { gte: now, lte: dans6mois } },
+        orderBy: { date: "asc" },
+      },
     },
   });
 
@@ -42,6 +46,7 @@ export default async function AdminBlocage() {
                 date: b.date.toISOString().slice(0, 10),
                 source: b.source,
               }))}
+              initialOverrides={a.debloqueOverrides.map(o => o.date.toISOString().slice(0, 10))}
             />
           </div>
         ))}

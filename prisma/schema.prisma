@@ -27,6 +27,7 @@ model Appartement {
   icalBooking   String?
   demandes      Demande[]
   datesBloquees DateBloquee[]
+  debloqueOverrides DebloqueOverride[]
   creeLe        DateTime       @default(now())
 }
 
@@ -95,6 +96,18 @@ model DateBloquee {
   date          DateTime      @db.Date
   source        SourceBlocage
   demandeId     String?
+
+  @@unique([appartementId, date])
+  @@index([appartementId, date])
+}
+
+model DebloqueOverride {
+  id            String      @id @default(cuid())
+  appartement   Appartement @relation(fields: [appartementId], references: [id])
+  appartementId String
+  date          DateTime    @db.Date
+  raison        String?
+  creeLe        DateTime    @default(now())
 
   @@unique([appartementId, date])
   @@index([appartementId, date])

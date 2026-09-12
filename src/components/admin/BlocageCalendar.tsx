@@ -6,11 +6,13 @@ import {
   eachDayOfInterval, format, isSameMonth, isBefore, startOfDay,
 } from "date-fns";
 
-type Block = { date: string; source: "AIRBNB" | "BOOKING" | "DIRECT" | "MANUEL" };
+type Source = "AIRBNB" | "BOOKING" | "DIRECT" | "MANUEL";
+type Block = { date: string; source: Source };
 
 type Props = {
   appartementId: string;
   initialBlocks: Block[];
+  initialOverrides?: string[];
 };
 
 const SOURCE_LABEL: Record<string, string> = {
@@ -20,10 +22,11 @@ const SOURCE_LABEL: Record<string, string> = {
   MANUEL: "Manuel",
 };
 
-export default function BlocageCalendar({ appartementId, initialBlocks }: Props) {
-  const [blocks, setBlocks] = useState<Map<string, Block["source"]>>(
+export default function BlocageCalendar({ appartementId, initialBlocks, initialOverrides = [] }: Props) {
+  const [blocks, setBlocks] = useState<Map<string, Source>>(
     () => new Map(initialBlocks.map(b => [b.date, b.source]))
   );
+  const [overrides, setOverrides] = useState<Set<string>>(() => new Set(initialOverrides));
   const [monthOffset, setMonthOffset] = useState(0);
   const [pending, setPending] = useState<Set<string>>(new Set());
   const [error, setError] = useState<string | null>(null);
@@ -42,10 +45,18 @@ export default function BlocageCalendar({ appartementId, initialBlocks }: Props)
 
   const isPast = (d: Date) => isBefore(d, today);
 
-  async function toggle(dateStr: string, currentSource: Block["source"] | undefined) {
+  function markPending(dateStr: string, on: boolean) {
+    setPending(p => {
+      const next = new Set(p);
+      if (on) next.add(dateStr); else next.delete(dateStr);
+      return next;
+    });
+  }
+
+  async function toggleManuel(dateStr: string, currentSource: Source | undefined) {
     if (pending.has(dateStr)) return;
     const action = currentSource === "MANUEL" ? "unblock" : "block";
-    setPending(p => new Set(p).add(dateStr));
+    markPending(dateStr, true);
     setError(null);
     try {
       const res = await fetch("/api/admin/blocage", {
@@ -73,13 +84,75 @@ export default function BlocageCalendar({ appartementId, initialBlocks }: Props)
     } catch {
       setError("erreur réseau");
     } finally {
-      setPending(p => {
-        const next = new Set(p);
+      markPending(dateStr, false);
+      startTransition(() => {});
+    }
+  }
+
+  async function overrideAirbnb(dateStr: string) {
+    if (pending.has(dateStr)) return;
+    if (!confirm("Débloquer cette date bloquée par Airbnb ? Elle restera libre même après la prochaine synchronisation.")) return;
+    markPending(dateStr, true);
+    setError(null);
+    try {
+      const res = await fetch("/api/admin/deblocage", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ appartementId, date: dateStr, action: "override" }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ok) {
+        setError(data?.error ?? "erreur");
+        return;
+      }
+      setBlocks(m => {
+        const next = new Map(m);
         next.delete(dateStr);
         return next;
       });
+      setOverrides(s => new Set(s).add(dateStr));
+    } catch {
+      setError("erreur réseau");
+    } finally {
+      markPending(dateStr, false);
       startTransition(() => {});
     }
+  }
+
+  async function restoreOverride(dateStr: string) {
+    if (pending.has(dateStr)) return;
+    if (!confirm("Restaurer le blocage Airbnb ? La date sera à nouveau bloquée à la prochaine synchro (dans les 24 h).")) return;
+    markPending(dateStr, true);
+    setError(null);
+    try {
+      const res = await fetch("/api/admin/deblocage", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ appartementId, date: dateStr, action: "restore" }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ok) {
+        setError(data?.error ?? "erreur");
+        return;
+      }
+      setOverrides(s => {
+        const next = new Set(s);
+        next.delete(dateStr);
+        return next;
+      });
+    } catch {
+      setError("erreur réseau");
+    } finally {
+      markPending(dateStr, false);
+      startTransition(() => {});
+    }
+  }
+
+  function handleClick(dateStr: string, source: Source | undefined, overridden: boolean) {
+    if (overridden) return restoreOverride(dateStr);
+    if (source === "AIRBNB" || source === "BOOKING") return overrideAirbnb(dateStr);
+    if (source === "DIRECT") return;
+    return toggleManuel(dateStr, source);
   }
 
   return (
@@ -108,9 +181,10 @@ export default function BlocageCalendar({ appartementId, initialBlocks }: Props)
         {days.map(d => {
           const dateStr = format(d, "yyyy-MM-dd");
           const source = blocks.get(dateStr);
+          const overridden = overrides.has(dateStr);
           const past = isPast(d);
           const isBusy = pending.has(dateStr);
-          const clickable = !past && (!source || source === "MANUEL");
+          const clickable = !past && (overridden || source !== "DIRECT");
 
           let cls = "aspect-square md:h-11 text-sm transition duration-300 relative ";
           if (!isSameMonth(d, cursor)) cls += "text-neutral-300 ";
@@ -118,27 +192,41 @@ export default function BlocageCalendar({ appartementId, initialBlocks }: Props)
 
           if (past) {
             cls += "opacity-40 cursor-not-allowed ";
+          } else if (overridden) {
+            cls += "border border-dashed border-[var(--color-accent)] italic cursor-pointer hover:bg-[var(--color-warm-hover)] ";
           } else if (source === "MANUEL") {
             cls += "bg-[var(--color-accent)] text-[var(--background)] cursor-pointer hover:opacity-80 ";
-          } else if (source === "AIRBNB" || source === "BOOKING" || source === "DIRECT") {
-            cls += "bg-[var(--color-warm-hover)] text-[var(--color-text-secondary)] cursor-not-allowed ";
+          } else if (source === "DIRECT") {
+            cls += "bg-[var(--foreground)] text-[var(--background)] cursor-not-allowed ";
+          } else if (source === "AIRBNB" || source === "BOOKING") {
+            cls += "bg-[var(--color-warm-hover)] text-[var(--color-text-secondary)] cursor-pointer hover:opacity-80 ";
           } else {
             cls += "hover:bg-[var(--color-warm-hover)] cursor-pointer ";
           }
           if (isBusy) cls += "opacity-50 ";
+
+          const title = overridden
+            ? "Libéré manuellement (clic pour restaurer)"
+            : source === "DIRECT"
+              ? "Réservation directe payée (annuler via demandes)"
+              : source
+                ? SOURCE_LABEL[source]
+                : undefined;
 
           return (
             <button
               type="button"
               key={dateStr}
               disabled={!clickable || isBusy}
-              onClick={() => toggle(dateStr, source)}
-              title={source ? SOURCE_LABEL[source] : undefined}
+              onClick={() => handleClick(dateStr, source, overridden)}
+              title={title}
               className={cls}
             >
               <span>{format(d, "d")}</span>
-              {source === "MANUEL" && <span className="block text-[10px] leading-none">✕</span>}
-              {source && source !== "MANUEL" && (
+              {overridden && <span className="block text-[9px] leading-none">libéré</span>}
+              {!overridden && source === "MANUEL" && <span className="block text-[10px] leading-none">✕</span>}
+              {!overridden && source === "DIRECT" && <span className="block text-[10px] leading-none">🔒</span>}
+              {!overridden && (source === "AIRBNB" || source === "BOOKING") && (
                 <span className="block text-[9px] leading-none tracking-caps">{SOURCE_LABEL[source]}</span>
               )}
             </button>
@@ -146,9 +234,11 @@ export default function BlocageCalendar({ appartementId, initialBlocks }: Props)
         })}
       </div>
       {error && <p className="mt-3 text-xs text-red-600">{error}</p>}
-      <div className="mt-4 flex gap-4 text-xs text-[var(--color-text-secondary)]">
-        <span><span className="inline-block w-3 h-3 mr-1 align-middle bg-[var(--color-accent)]" />Manuel (clic pour débloquer)</span>
-        <span><span className="inline-block w-3 h-3 mr-1 align-middle bg-[var(--color-warm-hover)]" />Airbnb / Booking / Direct</span>
+      <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-[var(--color-text-secondary)]">
+        <span><span className="inline-block w-3 h-3 mr-1 align-middle bg-[var(--color-accent)]" />Manuel — clic pour débloquer</span>
+        <span><span className="inline-block w-3 h-3 mr-1 align-middle bg-[var(--color-warm-hover)]" />Airbnb / Booking — clic pour override</span>
+        <span><span className="inline-block w-3 h-3 mr-1 align-middle bg-[var(--foreground)]" />Direct payé — verrouillé</span>
+        <span><span className="inline-block w-3 h-3 mr-1 align-middle border border-dashed border-[var(--color-accent)]" />Libéré — clic pour restaurer</span>
       </div>
     </div>
   );

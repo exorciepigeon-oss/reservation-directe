@@ -22,18 +22,24 @@ export async function GET(req: NextRequest) {
       if (!url) continue;
       try {
         const jours = await fetchIcal(url);
-        const uniqueDates = Array.from(new Set(jours.map(d => d.toISOString().slice(0, 10)))).map(s => new Date(s));
+        const uniqueDates = Array.from(new Set(jours.map(d => d.toISOString().slice(0, 10))));
+        const overrides = source === "AIRBNB"
+          ? await db.debloqueOverride.findMany({ where: { appartementId: a.id } })
+          : [];
+        const overrideSet = new Set(overrides.map(o => o.date.toISOString().slice(0, 10)));
+        const filtered = uniqueDates.filter(s => !overrideSet.has(s));
+        const skipped = uniqueDates.length - filtered.length;
         await db.dateBloquee.deleteMany({
           where: { appartementId: a.id, source: source as any },
         });
-        const rows = uniqueDates.map(date => ({
-          appartementId: a.id, date, source: source as any,
+        const rows = filtered.map(s => ({
+          appartementId: a.id, date: new Date(s), source: source as any,
         }));
         const r = await db.dateBloquee.createMany({
           data: rows,
           skipDuplicates: true,
         });
-        rapport.push({ appart: a.slug, source, inserted: r.count, total: uniqueDates.length });
+        rapport.push({ appart: a.slug, source, inserted: r.count, total: uniqueDates.length, skippedOverrides: skipped });
       } catch (e: any) {
         rapport.push({ appart: a.slug, source, error: e.message });
       }
