@@ -1,3 +1,14 @@
+// A calendar day is not an instant: preserve the day shown in the browser.
+export function calendarDateToUtc(date: Date): Date {
+  return new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+}
+
+export function isCalendarRangeAvailable(arrivee: Date, depart: Date, bloquees: Set<string>): boolean {
+  const start = calendarDateToUtc(arrivee);
+  const end = calendarDateToUtc(depart);
+  return start < end && rangeToDays(start, end).every(day => !bloquees.has(day.toISOString().slice(0, 10)));
+}
+
 export function rangeToDays(arrivee: Date, depart: Date): Date[] {
   const days: Date[] = [];
   const cur = new Date(arrivee);

@@ -16,33 +16,43 @@ export default function RequestForm({
   const [dates, setDates] = useState<{ a: Date; d: Date } | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [calendarVersion, setCalendarVersion] = useState(0);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!dates) { setError("Sélectionnez des dates"); return; }
     setLoading(true); setError(null);
     const fd = new FormData(e.currentTarget);
-    const res = await fetch("/api/demandes", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        appartementId,
-        nomClient: fd.get("nomClient"),
-        emailClient: fd.get("emailClient"),
-        telephoneClient: fd.get("telephoneClient"),
-        dateArrivee: dates.a.toISOString().slice(0, 10),
-        dateDepart: dates.d.toISOString().slice(0, 10),
-        nbPersonnes: Number(fd.get("nbPersonnes")),
-        message: fd.get("message") || undefined,
-      }),
-    });
-    setLoading(false);
-    if (!res.ok) {
-      const j = await res.json();
-      setError(j.error ?? "Erreur");
-      return;
+    try {
+      const res = await fetch("/api/demandes", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          appartementId,
+          nomClient: fd.get("nomClient"),
+          emailClient: fd.get("emailClient"),
+          telephoneClient: fd.get("telephoneClient"),
+          dateArrivee: dates.a.toISOString().slice(0, 10),
+          dateDepart: dates.d.toISOString().slice(0, 10),
+          nbPersonnes: Number(fd.get("nbPersonnes")),
+          message: fd.get("message") || undefined,
+        }),
+      });
+      if (!res.ok) {
+        const j = await res.json();
+        setError(j.error ?? "Erreur");
+        if (res.status === 409) {
+          setDates(null);
+          setCalendarVersion(n => n + 1);
+        }
+        return;
+      }
+      router.push(`/${locale}/confirmation`);
+    } catch {
+      setError(locale === "fr" ? "Erreur réseau. Veuillez réessayer." : "Network error. Please try again.");
+    } finally {
+      setLoading(false);
     }
-    router.push(`/${locale}/confirmation`);
   }
 
   const prix = dates
@@ -54,7 +64,7 @@ export default function RequestForm({
 
   return (
     <div>
-      <AvailabilityCalendar slug={slug} onSelect={(a, d) => setDates({ a, d })} />
+      <AvailabilityCalendar key={calendarVersion} slug={slug} locale={locale} onSelect={(a, d) => { setDates(a && d ? { a, d } : null); setError(null); }} />
       <form onSubmit={submit} className="mt-6 space-y-4">
         <input name="nomClient" placeholder={t("name")} required className={inputClass} />
         <input name="emailClient" type="email" placeholder={t("email")} required className={inputClass} />
@@ -102,7 +112,7 @@ export default function RequestForm({
           {t("verifyNotice")}
         </p>
         <button
-          disabled={loading}
+          disabled={loading || !dates}
           className="w-full bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--background)] py-3.5 tracking-caps text-xs transition duration-300 disabled:opacity-50 hover:scale-[1.01]"
         >
           {loading ? "..." : t("submit")}

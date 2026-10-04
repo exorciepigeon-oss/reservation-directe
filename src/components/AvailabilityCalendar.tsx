@@ -1,24 +1,40 @@
 "use client";
 import { useEffect, useState } from "react";
+import { calendarDateToUtc, isCalendarRangeAvailable } from "@/lib/dates";
 import {
   addMonths, startOfMonth, endOfMonth, startOfWeek, endOfWeek,
   eachDayOfInterval, format, isSameMonth, isBefore, startOfDay,
 } from "date-fns";
 
-type Props = { slug: string; onSelect?: (arrivee: Date, depart: Date) => void };
+type Props = { slug: string; locale?: string; onSelect?: (arrivee: Date | null, depart: Date | null) => void };
 
-export default function AvailabilityCalendar({ slug, onSelect }: Props) {
+export default function AvailabilityCalendar({ slug, locale = "fr", onSelect }: Props) {
   const [bloquees, setBloquees] = useState<Set<string>>(new Set());
   const [monthOffset, setMonthOffset] = useState(0);
   const [arrivee, setArrivee] = useState<Date | null>(null);
   const [depart, setDepart] = useState<Date | null>(null);
+  const [availabilityStatus, setAvailabilityStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
-    fetch(`/api/disponibilites/${slug}`)
-      .then(r => r.json())
-      .then(d => setBloquees(new Set(d.dates ?? [])))
-      .catch(() => {});
-  }, [slug]);
+    const controller = new AbortController();
+    fetch(`/api/disponibilites/${slug}`, { cache: "no-store", signal: controller.signal })
+      .then(async r => {
+        if (!r.ok) throw new Error("availability failed");
+        const data = await r.json();
+        if (!Array.isArray(data.dates) || !data.dates.every((d: unknown) => typeof d === "string")) {
+          throw new Error("invalid availability");
+        }
+        if (!controller.signal.aborted) {
+          setBloquees(new Set(data.dates));
+          setAvailabilityStatus("ready");
+        }
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setAvailabilityStatus("error");
+      });
+    return () => controller.abort();
+  }, [slug, retry]);
 
   const today = startOfDay(new Date());
   const cursor = addMonths(today, monthOffset);
@@ -30,16 +46,22 @@ export default function AvailabilityCalendar({ slug, onSelect }: Props) {
 
   const isBlocked = (d: Date) => bloquees.has(format(d, "yyyy-MM-dd"));
   const isPast = (d: Date) => isBefore(d, today);
+  const isValidDeparture = (d: Date) => !!arrivee && !depart && isCalendarRangeAvailable(arrivee, d, bloquees);
 
   const handleClick = (d: Date) => {
-    if (isPast(d) || isBlocked(d)) return;
+    if (availabilityStatus !== "ready" || isPast(d)) return;
     if (!arrivee || (arrivee && depart)) {
+      if (isBlocked(d)) return;
       setArrivee(d); setDepart(null);
+      onSelect?.(null, null);
     } else if (isBefore(arrivee, d)) {
+      if (!isValidDeparture(d)) return;
       setDepart(d);
-      onSelect?.(arrivee, d);
+      onSelect?.(calendarDateToUtc(arrivee), calendarDateToUtc(d));
     } else {
+      if (isBlocked(d)) return;
       setArrivee(d); setDepart(null);
+      onSelect?.(null, null);
     }
   };
 
@@ -69,7 +91,9 @@ export default function AvailabilityCalendar({ slug, onSelect }: Props) {
       </div>
       <div className="grid grid-cols-7 gap-1">
         {days.map(d => {
-          const blocked = isBlocked(d) || isPast(d);
+          // The departure day is excluded: leaving on a blocked arrival day is valid.
+          const blocked = availabilityStatus !== "ready" || isPast(d) ||
+            (arrivee && !depart && isBefore(arrivee, d) ? !isValidDeparture(d) : isBlocked(d));
           const selected = arrivee && format(d, "yyyy-MM-dd") === format(arrivee, "yyyy-MM-dd");
           const range = inRange(d);
           return (
@@ -85,6 +109,17 @@ export default function AvailabilityCalendar({ slug, onSelect }: Props) {
           );
         })}
       </div>
+      {availabilityStatus === "loading" && (
+        <p className="mt-4 text-sm" role="status">{locale === "fr" ? "Chargement des disponibilités…" : "Loading availability…"}</p>
+      )}
+      {availabilityStatus === "error" && (
+        <div className="mt-4 text-sm" role="alert">
+          <p>{locale === "fr" ? "Impossible de charger les disponibilités." : "Unable to load availability."}</p>
+          <button type="button" className="underline mt-2" onClick={() => { setAvailabilityStatus("loading"); setRetry(n => n + 1); }}>
+            {locale === "fr" ? "Réessayer" : "Try again"}
+          </button>
+        </div>
+      )}
       {arrivee && depart && (
         <div className="mt-4 text-sm text-[var(--color-text-secondary)]">
           {format(arrivee, "yyyy-MM-dd")} → {format(depart, "yyyy-MM-dd")}
